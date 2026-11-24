@@ -17,6 +17,7 @@ public class Vehicule {
         this.disponible = true;
         this.kilometrage = 0;
         this.tarifJournalier = 0.0;
+        compteurVehicules++;
     }
 
     public Vehicule(String immatriculation, String marque, String modele, boolean disponible, int kilometrage, double tarifJournalier){
@@ -27,6 +28,7 @@ public class Vehicule {
         this.disponible = disponible;
         this.kilometrage = kilometrage;
         this.tarifJournalier = tarifJournalier;
+        compteurVehicules++;
     }
 
     public Vehicule(Vehicule v){
@@ -37,6 +39,7 @@ public class Vehicule {
         this.disponible = v.disponible;
         this.kilometrage = v.kilometrage;
         this.tarifJournalier = v.tarifJournalier;
+        compteurVehicules++;
     }
 
     public void rouler(int km){
@@ -122,5 +125,10 @@ public class Vehicule {
         if (obj == null || getClass() != obj.getClass()) return false;
         Vehicule autre = (Vehicule) obj;
         return this.immatriculation.equals(autre.immatriculation);
+    }
+
+    @Override
+    public int hashCode(){
+        return immatriculation.hashCode();
     }
 }

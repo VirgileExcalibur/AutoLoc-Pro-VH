@@ -1,7 +1,5 @@
 package clients;
 
-import vehicules.Vehicule;
-
 public class Client {
     public static int compteurClients;
 
@@ -15,6 +13,7 @@ public class Client {
         this.numeroPermis = "N/A";
         this.telephone = "N/A";
         this.anneeNaissance = 2000;
+        compteurClients++;
     }
 
     public Client(String nom, String prenom, String numeroPermis, String telephone, int anneeNaissance){
@@ -24,6 +23,7 @@ public class Client {
         this.numeroPermis = numeroPermis;
         this.telephone = telephone;
         this.anneeNaissance = anneeNaissance;
+        compteurClients++;
     }
 
     public Client(Client c){
@@ -33,6 +33,7 @@ public class Client {
         this.numeroPermis = c.numeroPermis;
         this.telephone = c.telephone;
         this.anneeNaissance = c.anneeNaissance;
+        compteurClients++;
     }
 
     public int calculerAge(int anneeCourante){
@@ -93,5 +94,16 @@ public class Client {
         if (obj == null || getClass() != obj.getClass()) return false;
         Client autre = (Client) obj;
         return this.numeroPermis.equals(autre.numeroPermis);
+    }
+
+    @Override
+    public String toString(){
+        return String.format("Nom : %s, Prenom : %s, Numéro Permis : %s, année de naissance : %d",
+                nom, prenom, numeroPermis, anneeNaissance);
+    }
+
+    @Override
+    public int hashCode(){
+        return numeroPermis.hashCode();
     }
 }
