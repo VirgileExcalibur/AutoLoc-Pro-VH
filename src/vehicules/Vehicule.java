@@ -1,6 +1,9 @@
 package vehicules;
 
 public class Vehicule {
+    private static int compteurVehicules;
+    public static final String DEVISE = "EUR";
+
     private String immatriculation, marque, modele;
     private boolean disponible;
     private int kilometrage;
@@ -100,5 +103,9 @@ public class Vehicule {
             return;
         }
         System.out.println("Tarif négatif, annulation.");
+    }
+
+    public static int getCompteurVehicules(){
+        return compteurVehicules;
     }
 }

@@ -1,6 +1,8 @@
 package clients;
 
 public class Client {
+    public static int compteurClients;
+
     private String nom, prenom, numeroPermis, telephone;
     private int anneeNaissance;
 
@@ -77,5 +79,9 @@ public class Client {
             return;
         }
         System.out.println("Année de naissance négative, annulation.");
+    }
+
+    public static int getCompteurClients(){
+        return getCompteurClients();
     }
 }
