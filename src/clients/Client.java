@@ -1,5 +1,7 @@
 package clients;
 
+import vehicules.Vehicule;
+
 public class Client {
     public static int compteurClients;
 
@@ -83,5 +85,13 @@ public class Client {
 
     public static int getCompteurClients(){
         return getCompteurClients();
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+        Client autre = (Client) obj;
+        return this.numeroPermis.equals(autre.numeroPermis);
     }
 }
