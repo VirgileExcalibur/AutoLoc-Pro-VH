@@ -7,7 +7,7 @@ public class Vehicule {
     private String immatriculation, marque, modele;
     private boolean disponible;
     private int kilometrage;
-    private double tarif;
+    private double tarifJournalier;
 
     public Vehicule(){
         System.out.println("Constructeur par défaut appelé");
@@ -16,17 +16,17 @@ public class Vehicule {
         this.modele = "N/A";
         this.disponible = true;
         this.kilometrage = 0;
-        this.tarif = 0.0;
+        this.tarifJournalier = 0.0;
     }
 
-    public Vehicule(String immatriculation, String marque, String modele, boolean disponible, int kilometrage, double tarif){
+    public Vehicule(String immatriculation, String marque, String modele, boolean disponible, int kilometrage, double tarifJournalier){
         System.out.println("Constructeur d'initialisation appelé");
         this.immatriculation = immatriculation;
         this.marque = marque;
         this.modele = modele;
         this.disponible = disponible;
         this.kilometrage = kilometrage;
-        this.tarif = tarif;
+        this.tarifJournalier = tarifJournalier;
     }
 
     public Vehicule(Vehicule v){
@@ -36,7 +36,7 @@ public class Vehicule {
         this.modele = v.modele;
         this.disponible = v.disponible;
         this.kilometrage = v.kilometrage;
-        this.tarif = v.tarif;
+        this.tarifJournalier = v.tarifJournalier;
     }
 
     public void rouler(int km){
@@ -45,7 +45,7 @@ public class Vehicule {
     }
 
     public void afficherInfos(){
-        System.out.println("{immatriculation='" + this.immatriculation + "', marque='" + this.marque + "', modele='" + this.modele + "', km=" + this.kilometrage + ", tarif=" + this.tarif + ", disponible=" + this.disponible + "}");
+        System.out.println("{immatriculation='" + this.immatriculation + "', marque='" + this.marque + "', modele='" + this.modele + "', km=" + this.kilometrage + ", tarif=" + this.tarifJournalier + ", disponible=" + this.disponible + "}");
     }
 
     //getters
@@ -69,8 +69,8 @@ public class Vehicule {
         return this.kilometrage;
     }
 
-    public double getTarif(){
-        return this.tarif;
+    public double getTarifJournalier(){
+        return this.tarifJournalier;
     }
 
     public void setImmatriculation(String immatriculation){
@@ -97,9 +97,9 @@ public class Vehicule {
         System.out.println("Kilométrage négatif, annulation.");
     }
 
-    public void setTarif(double tarif){
-        if(tarif >= 0.0) {
-            this.tarif = tarif;
+    public void setTarifJournalier(double tarifJournalier){
+        if(tarifJournalier >= 0.0) {
+            this.tarifJournalier = tarifJournalier;
             return;
         }
         System.out.println("Tarif négatif, annulation.");
@@ -108,4 +108,5 @@ public class Vehicule {
     public static int getCompteurVehicules(){
         return compteurVehicules;
     }
+
 }
