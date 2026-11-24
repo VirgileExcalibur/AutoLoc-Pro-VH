@@ -18,5 +18,7 @@ public class TestVehicules {
         Vehicule test2 = new Vehicule("AB-123-CD", marque, modele, true, 0, 0.0);
         test2.afficherInfos();
         test2.rouler(250);
+        System.out.println(test2.toString());
+        System.out.println("test 1 equals test 2 : " + test1.equals(test2));
     }
 }
