@@ -1,5 +1,6 @@
 package vehicules;
 
+import clients.Client;
 import interfaces.Assurable;
 import interfaces.Reservable;
 
@@ -11,6 +12,8 @@ public abstract class Vehicule implements Assurable, Reservable{
     protected EtatVehicule etat;
     protected int kilometrage;
     protected double tarifJournalier;
+    private double franchise;
+    private boolean assure;
 
     public Vehicule(){
         System.out.println("Constructeur par défaut appelé");
@@ -20,6 +23,8 @@ public abstract class Vehicule implements Assurable, Reservable{
         this.etat = EtatVehicule.DISPONIBLE;
         this.kilometrage = 0;
         this.tarifJournalier = 0.0;
+        this.franchise = 0.0;
+        this.assure = false;
         compteurVehicules++;
     }
 
@@ -31,6 +36,8 @@ public abstract class Vehicule implements Assurable, Reservable{
         this.etat = EtatVehicule.DISPONIBLE;
         this.kilometrage = 0;
         this.tarifJournalier = tarifJournalier;
+        this.franchise = 0.0;
+        this.assure = false;
         compteurVehicules++;
     }
 
@@ -42,6 +49,8 @@ public abstract class Vehicule implements Assurable, Reservable{
         this.etat = v.etat;
         this.kilometrage = v.kilometrage;
         this.tarifJournalier = v.tarifJournalier;
+        this.franchise = v.franchise;
+        this.assure = v.assure;
         compteurVehicules++;
     }
 
@@ -95,6 +104,10 @@ public abstract class Vehicule implements Assurable, Reservable{
         this.etat = etat;
     }
 
+    public EtatVehicule getEtat(){
+        return this.etat;
+    }
+
     public void setKilometrage(int kilometrage){
         if (kilometrage >= 0){
             this.kilometrage = kilometrage;
@@ -144,12 +157,36 @@ public abstract class Vehicule implements Assurable, Reservable{
     }
 
     @Override
-    public double calculerPrimeAssurance(){
+    public double calculerPrimeAssurance() {
         return TAUX_BASE_ASSURANCE * tarifJournalier;
     }
 
     @Override
-    public void souscrireAssurance(double montantFranchise){
+    public boolean estAssure(){
+        return this.assure;
+    }
 
+    @Override
+    public void souscrireAssurance(double montantFranchise){
+        this.franchise = montantFranchise;
+        this.assure = true;
+    }
+
+    @Override
+    public boolean estDisponiblePourReservation(){
+        return etat == EtatVehicule.DISPONIBLE;
+    }
+
+    @Override
+    public void reserver(Client client, int dureeJours){
+        if (this.etat == EtatVehicule.LOUE || this.etat == EtatVehicule.EN_MAINTENANCE){
+            return;
+        }
+        this.setEtat(EtatVehicule.LOUE);
+    }
+
+    @Override
+    public void libererReservation(){
+        this.setEtat(EtatVehicule.DISPONIBLE);
     }
 }
