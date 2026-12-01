@@ -17,6 +17,6 @@ public class Moto extends Vehicule{
 
     @Override
     public String toString(){
-        return String.format(super.toString(), "%d", cylindree);
+        return super.toString() + String.format(" - %d", cylindree);
     }
 }

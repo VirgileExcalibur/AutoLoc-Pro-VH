@@ -19,6 +19,6 @@ public class Utilitaire extends Vehicule{
 
     @Override
     public String toString(){
-        return String.format(super.toString(), "%d %d", volumeChargement, capaciteCharge);
+        return super.toString() + String.format(" - %.2f %.2f", volumeChargement, capaciteCharge);
     }
 }

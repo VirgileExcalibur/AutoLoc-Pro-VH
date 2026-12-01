@@ -37,7 +37,7 @@ public class Client {
     }
 
     public int calculerAge(int anneeCourante){
-        return anneeCourante = anneeNaissance;
+        return anneeCourante - anneeNaissance;
     }
 
     public String getNom(){
@@ -85,7 +85,7 @@ public class Client {
     }
 
     public static int getCompteurClients(){
-        return getCompteurClients();
+        return compteurClients;
     }
 
     @Override
@@ -105,5 +105,9 @@ public class Client {
     @Override
     public int hashCode(){
         return numeroPermis.hashCode();
+    }
+
+    public double calculerRemise() {
+        return 0.0;
     }
 }

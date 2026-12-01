@@ -1,6 +1,8 @@
 package test;
 
 import clients.Client;
+import clients.Particulier;
+import clients.Entreprise;
 
 public class TestClients {
     public static void main(String[] args){
@@ -15,5 +17,15 @@ public class TestClients {
 
         System.out.println(test2.calculerAge(2026));
         System.out.println("hashCode test3 : " + test3.hashCode());
+
+        //Test polymorphisme
+
+        Client c1 = new Client();
+        Client c2 = new Particulier("Hamraoui", "Virgile", "1234", "0781187535", 2006, true);
+        Client c3 = new Entreprise("Martin", "Paul", "P456", "0611111111", 1980, "ACME", "12345678900012");
+
+        System.out.println(c1.calculerRemise()); // 0.0
+        System.out.println(c2.calculerRemise()); // 0.05
+        System.out.println(c3.calculerRemise()); // 0.1
     }
 }

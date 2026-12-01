@@ -14,6 +14,6 @@ public class Voiture extends Vehicule{
 
     @Override
     public String toString(){
-        return String.format(super.toString(), "%d %s %s", nombrePlaces, typeCarburant, boiteAutomatique);
+        return super.toString() + String.format(" - %d %s %s", nombrePlaces, typeCarburant, boiteAutomatique);
     }
 }

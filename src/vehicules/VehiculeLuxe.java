@@ -14,6 +14,6 @@ public class VehiculeLuxe extends Vehicule{
 
     @Override
     public String toString(){
-        return String.format(super.toString(), "%s %s", chauffeurInclus ? "INCLUS" : "NON INCLUS", Arrays.toString(options));
+        return super.toString() + String.format(" - %s %s", chauffeurInclus ? "INCLUS" : "NON INCLUS", Arrays.toString(options));
     }
 }
