@@ -14,6 +14,19 @@ public class Voiture extends Vehicule{
 
     @Override
     public String toString(){
-        return super.toString() + String.format(" - %d %s %s", nombrePlaces, typeCarburant, boiteAutomatique);
+        return super.toString() + String.format(" - %d %s %s", nombrePlaces, typeCarburant, boiteAutomatique ? "Automatique" : "Manuelle");
+    }
+
+    @Override
+    public double calculerTarifLocation(int nbJours){
+        if (nbJours >= 7){
+            return (getTarifJournalier() * nbJours) * 0.9;
+        }
+        return getTarifJournalier() * nbJours;
+    }
+
+    @Override
+    public String getCategorie(){
+        return "Voiture";
     }
 }

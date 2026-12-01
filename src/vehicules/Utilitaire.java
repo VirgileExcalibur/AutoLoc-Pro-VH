@@ -21,4 +21,14 @@ public class Utilitaire extends Vehicule{
     public String toString(){
         return super.toString() + String.format(" - %.2f %.2f", volumeChargement, capaciteCharge);
     }
+
+    @Override
+    public double calculerTarifLocation(int nbJours){
+        return getTarifJournalier() * nbJours + 20.0;
+    }
+
+    @Override
+    public String getCategorie(){
+        return "Utilitaire";
+    }
 }

@@ -1,11 +1,14 @@
 package vehicules;
 
-public class Vehicule {
+import interfaces.Assurable;
+import interfaces.Reservable;
+
+public abstract class Vehicule implements Assurable, Reservable{
     private static int compteurVehicules;
     public static final String DEVISE = "EUR";
 
     private String immatriculation, marque, modele;
-    private boolean disponible;
+    protected EtatVehicule etat;
     private int kilometrage;
     private double tarifJournalier;
 
@@ -14,7 +17,7 @@ public class Vehicule {
         this.immatriculation = "N/A";
         this.marque = "N/A";
         this.modele = "N/A";
-        this.disponible = true;
+        this.etat = EtatVehicule.DISPONIBLE;
         this.kilometrage = 0;
         this.tarifJournalier = 0.0;
         compteurVehicules++;
@@ -25,7 +28,7 @@ public class Vehicule {
         this.immatriculation = immatriculation;
         this.marque = marque;
         this.modele = modele;
-        this.disponible = true;
+        this.etat = EtatVehicule.DISPONIBLE;
         this.kilometrage = 0;
         this.tarifJournalier = tarifJournalier;
         compteurVehicules++;
@@ -36,7 +39,7 @@ public class Vehicule {
         this.immatriculation = v.immatriculation;
         this.marque = v.marque;
         this.modele = v.modele;
-        this.disponible = v.disponible;
+        this.etat = v.etat;
         this.kilometrage = v.kilometrage;
         this.tarifJournalier = v.tarifJournalier;
         compteurVehicules++;
@@ -64,8 +67,8 @@ public class Vehicule {
         return this.modele;
     }
 
-    public boolean isDisponible(){
-        return this.disponible;
+    public EtatVehicule isDisponible(){
+        return etat = EtatVehicule.DISPONIBLE;
     }
 
     public int getKilometrage(){
@@ -88,8 +91,8 @@ public class Vehicule {
         this.modele = modele;
     }
 
-    public void setDisponible(boolean disponible){
-        this.disponible = disponible;
+    public void setEtat(EtatVehicule etat){
+        this.etat = etat;
     }
 
     public void setKilometrage(int kilometrage){
@@ -116,7 +119,7 @@ public class Vehicule {
     public String toString() {
         return String.format("[%s] %s %s - %d km - %.2f %s/jour - %s",
                 immatriculation, marque, modele, kilometrage, tarifJournalier, DEVISE,
-                disponible ? "DISPONIBLE" : "INDISPONIBLE");
+                etat);
     }
 
     @Override
@@ -130,5 +133,23 @@ public class Vehicule {
     @Override
     public int hashCode(){
         return immatriculation.hashCode();
+    }
+
+    public abstract double calculerTarifLocation(int nbJours);
+
+    public abstract String getCategorie();
+
+    protected void journaliser(String action){
+        System.out.printf("[LOG] %s %s : %s%n", this.getCategorie(), immatriculation, action);
+    }
+
+    @Override
+    public double calculerPrimeAssurance(){
+        return TAUX_BASE_ASSURANCE * tarifJournalier;
+    }
+
+    @Override
+    public void souscrireAssurance(double montantFranchise){
+
     }
 }
