@@ -12,6 +12,22 @@ public class VehiculeLuxe extends Voiture{
         this.options = options;
     }
 
+    public boolean isChauffeurInclus(){
+        return this.chauffeurInclus;
+    }
+
+    public String[] getOptions(){
+        return this.options;
+    }
+
+    public void setChauffeurInclus(boolean chauffeurInclus){
+        this.chauffeurInclus = chauffeurInclus;
+    }
+
+    public void setOptions(String[] options){
+        this.options = options;
+    }
+
     @Override
     public String toString(){
         return super.toString() + String.format(" - %s %s", chauffeurInclus ? "INCLUS" : "NON INCLUS", Arrays.toString(options));

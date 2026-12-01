@@ -3,6 +3,7 @@ package vehicules;
 public class Utilitaire extends Vehicule{
     private double volumeChargement;
     private double capaciteCharge;
+    private int kmProchainEntretien;
 
     public Utilitaire(String immatriculation, String marque, String modele, double tarif, double volumeChargement, double capaciteCharge){
         super(immatriculation, marque, modele, tarif);
@@ -15,6 +16,22 @@ public class Utilitaire extends Vehicule{
             return true;
         }
         return false;
+    }
+
+    public double getVolumeChargement(){
+        return this.volumeChargement;
+    }
+
+    public double getCapaciteCharge(){
+        return this.capaciteCharge;
+    }
+
+    public void setVolumeChargement(double volumeChargement){
+        this.volumeChargement = volumeChargement;
+    }
+
+    public void setCapaciteCharge(double capaciteCharge){
+        this.capaciteCharge = capaciteCharge;
     }
 
     @Override

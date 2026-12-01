@@ -2,6 +2,7 @@ package vehicules;
 
 public class Moto extends Vehicule{
     private int cylindree;
+    private int kmProchainEntretien;
 
     public Moto(String immatriculation, String marque, String modele, double tarif, int cylindree){
         super(immatriculation, marque, modele, tarif);
@@ -13,6 +14,14 @@ public class Moto extends Vehicule{
             return true;
         }
         return false;
+    }
+
+    public int getCylindree(){
+        return this.cylindree;
+    }
+
+    public void setCylindree(int cylindree){
+        this.cylindree = cylindree;
     }
 
     @Override
