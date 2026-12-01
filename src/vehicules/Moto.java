@@ -1,4 +1,22 @@
 package vehicules;
 
-public class Moto {
+public class Moto extends Vehicule{
+    private int cylindree;
+
+    public Moto(String immatriculation, String marque, String modele, double tarif, int cylindree){
+        super(immatriculation, marque, modele, tarif);
+        this.cylindree = cylindree;
+    }
+
+    public boolean necessitePermisA2OuA(){
+        if (cylindree > 125){
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public String toString(){
+        return String.format(super.toString(), "%d", cylindree);
+    }
 }

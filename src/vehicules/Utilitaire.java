@@ -1,4 +1,24 @@
 package vehicules;
 
-public class Utilitaire {
+public class Utilitaire extends Vehicule{
+    private double volumeChargement;
+    private double capaciteCharge;
+
+    public Utilitaire(String immatriculation, String marque, String modele, double tarif, double volumeChargement, double capaciteCharge){
+        super(immatriculation, marque, modele, tarif);
+        this.volumeChargement = volumeChargement;
+        this.capaciteCharge = capaciteCharge;
+    }
+
+    public boolean peutTransporter(double poidsKg){
+        if (poidsKg <= capaciteCharge){
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public String toString(){
+        return String.format(super.toString(), "%d %d", volumeChargement, capaciteCharge);
+    }
 }

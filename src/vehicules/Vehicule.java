@@ -20,13 +20,13 @@ public class Vehicule {
         compteurVehicules++;
     }
 
-    public Vehicule(String immatriculation, String marque, String modele, boolean disponible, int kilometrage, double tarifJournalier){
+    public Vehicule(String immatriculation, String marque, String modele, double tarifJournalier){
         System.out.println("Constructeur d'initialisation appelé");
         this.immatriculation = immatriculation;
         this.marque = marque;
         this.modele = modele;
-        this.disponible = disponible;
-        this.kilometrage = kilometrage;
+        this.disponible = true;
+        this.kilometrage = 0;
         this.tarifJournalier = tarifJournalier;
         compteurVehicules++;
     }

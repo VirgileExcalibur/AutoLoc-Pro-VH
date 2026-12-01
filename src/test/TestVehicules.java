@@ -8,7 +8,7 @@ public class TestVehicules {
     //Pour plus tard : ne pas utiliser de main, plutot test sans static void pour pouvoir faire tous les tests dans la même classe, ex : class AllTests
     public static void main(String[] args){
         Scanner sc = new Scanner(System.in);
-        Vehicule test1 = new Vehicule("AB-123-CD", "Renault", "Twingo", true, 0, 0.0);
+        Vehicule test1 = new Vehicule("AB-123-CD", "Renault", "Twingo", 0.0);
         System.out.println(Vehicule.getCompteurVehicules());
         test1.afficherInfos();
 
@@ -18,7 +18,7 @@ public class TestVehicules {
 //      System.out.println("Entrez le modèle de la voiture : ");
 //      modele = sc.nextLine();
 
-        Vehicule test2 = new Vehicule("AB-123-CD", "Renault", "Clio", true, 0, 0.0);
+        Vehicule test2 = new Vehicule("AB-123-CD", "Renault", "Clio", 0.0);
         System.out.println(Vehicule.getCompteurVehicules());
         test2.afficherInfos();
 
