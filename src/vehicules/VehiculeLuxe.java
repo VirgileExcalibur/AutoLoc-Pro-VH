@@ -19,10 +19,11 @@ public class VehiculeLuxe extends Voiture{
 
     @Override
     public double calculerTarifLocation(int nbJours){
+        double tarif = super.calculerTarifLocation(nbJours) * 1.5;
         if (chauffeurInclus){
-            return (getTarifJournalier() * nbJours) * 0.9 + (80 * nbJours);
+            tarif += 80 * nbJours;
         }
-        return (getTarifJournalier() * nbJours * 0.9);
+        return tarif;
     }
 
     @Override

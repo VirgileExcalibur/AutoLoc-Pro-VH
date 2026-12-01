@@ -7,10 +7,10 @@ public abstract class Vehicule implements Assurable, Reservable{
     private static int compteurVehicules;
     public static final String DEVISE = "EUR";
 
-    private String immatriculation, marque, modele;
+    protected String immatriculation, marque, modele;
     protected EtatVehicule etat;
-    private int kilometrage;
-    private double tarifJournalier;
+    protected int kilometrage;
+    protected double tarifJournalier;
 
     public Vehicule(){
         System.out.println("Constructeur par défaut appelé");
@@ -51,7 +51,7 @@ public abstract class Vehicule implements Assurable, Reservable{
     }
 
     public void afficherInfos(){
-        System.out.println("{immatriculation='" + this.immatriculation + "', marque='" + this.marque + "', modele='" + this.modele + "', km=" + this.kilometrage + ", tarif=" + this.tarifJournalier + ", disponible=" + this.disponible + "}");
+        System.out.println("{immatriculation='" + this.immatriculation + "', marque='" + this.marque + "', modele='" + this.modele + "', km=" + this.kilometrage + ", tarif=" + this.tarifJournalier + ", etat=" +  this.etat + "}");
     }
 
     //getters
@@ -67,8 +67,8 @@ public abstract class Vehicule implements Assurable, Reservable{
         return this.modele;
     }
 
-    public EtatVehicule isDisponible(){
-        return etat = EtatVehicule.DISPONIBLE;
+    public boolean isDisponible(){
+        return etat == EtatVehicule.DISPONIBLE;
     }
 
     public int getKilometrage(){
