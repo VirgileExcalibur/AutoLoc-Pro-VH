@@ -6,11 +6,28 @@ public class Voiture extends Vehicule{
     private boolean boiteAutomatique;
     private int kmProchainEntretien;
 
-    public Voiture(String immatriculation, String marque, String modele, double tarif, int nombrePlaces, String typeCarburant, boolean boiteAutomatique){
-        super(immatriculation, marque, modele, tarif);
+    public Voiture(){
+        super();
+        System.out.println("Voiture : Constructeur par défaut appelé");
+        this.nombrePlaces = 0;
+        this.typeCarburant = "N/A";
+        this.boiteAutomatique = false;
+    }
+
+    public Voiture(String immatriculation, String marque, String modele, double tarifJournalier, int nombrePlaces, String typeCarburant, boolean boiteAutomatique){
+        super(immatriculation, marque, modele, tarifJournalier);
+        System.out.println("Voiture : Constructeur d'initialisation appelé");
         this.nombrePlaces = nombrePlaces;
         this.typeCarburant = typeCarburant;
         this.boiteAutomatique = boiteAutomatique;
+    }
+
+    public Voiture(Voiture v){
+        super(v);
+        System.out.println("Voiture : Constructeur de copie");
+        this.nombrePlaces = v.nombrePlaces;
+        this.typeCarburant = v.typeCarburant;
+        this.boiteAutomatique = v.boiteAutomatique;
     }
 
     public int getNombrePlaces(){

@@ -5,10 +5,25 @@ public class Utilitaire extends Vehicule{
     private double capaciteCharge;
     private int kmProchainEntretien;
 
+    public Utilitaire(){
+        super();
+        System.out.println("Utilitaire : Constructeur par défaut appelé");
+        this.volumeChargement = 0.0;
+        this.capaciteCharge = 0.0;
+    }
+
     public Utilitaire(String immatriculation, String marque, String modele, double tarif, double volumeChargement, double capaciteCharge){
         super(immatriculation, marque, modele, tarif);
+        System.out.println("Utilitaire : Constructeur d'initialisation appelé");
         this.volumeChargement = volumeChargement;
         this.capaciteCharge = capaciteCharge;
+    }
+
+    public Utilitaire(Utilitaire u){
+        super(u);
+        System.out.println("Utilitaire : Constructeur de copie");
+        this.volumeChargement = u.volumeChargement;
+        this.capaciteCharge = u.capaciteCharge;
     }
 
     public boolean peutTransporter(double poidsKg){

@@ -15,8 +15,8 @@ public abstract class Vehicule implements Assurable, Reservable{
     private double franchise;
     private boolean assure;
 
-    public Vehicule(){
-        System.out.println("Constructeur par défaut appelé");
+    protected Vehicule(){
+        System.out.println("Vehicule : Constructeur par défaut appelé");
         this.immatriculation = "N/A";
         this.marque = "N/A";
         this.modele = "N/A";
@@ -28,8 +28,8 @@ public abstract class Vehicule implements Assurable, Reservable{
         compteurVehicules++;
     }
 
-    public Vehicule(String immatriculation, String marque, String modele, double tarifJournalier){
-        System.out.println("Constructeur d'initialisation appelé");
+    protected Vehicule(String immatriculation, String marque, String modele, double tarifJournalier){
+        System.out.println("Vehicule : Constructeur d'initialisation appelé");
         this.immatriculation = immatriculation;
         this.marque = marque;
         this.modele = modele;
@@ -41,8 +41,8 @@ public abstract class Vehicule implements Assurable, Reservable{
         compteurVehicules++;
     }
 
-    public Vehicule(Vehicule v){
-        System.out.println("Constructeur de copie");
+    protected Vehicule(Vehicule v){
+        System.out.println("Vehicule : Constructeur de copie");
         this.immatriculation = v.immatriculation;
         this.marque = v.marque;
         this.modele = v.modele;
