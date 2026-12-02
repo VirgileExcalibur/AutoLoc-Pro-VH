@@ -1,6 +1,8 @@
 package vehicules;
 
-public class Utilitaire extends Vehicule{
+import interfaces.Maintenable;
+
+public class Utilitaire extends Vehicule implements Maintenable {
     private double volumeChargement;
     private double capaciteCharge;
     private int kmProchainEntretien;
@@ -10,6 +12,7 @@ public class Utilitaire extends Vehicule{
         System.out.println("Utilitaire : Constructeur par défaut appelé");
         this.volumeChargement = 0.0;
         this.capaciteCharge = 0.0;
+        this.kmProchainEntretien = KM_ENTRE_ENTRETIENS;
     }
 
     public Utilitaire(String immatriculation, String marque, String modele, double tarif, double volumeChargement, double capaciteCharge){
@@ -17,6 +20,7 @@ public class Utilitaire extends Vehicule{
         System.out.println("Utilitaire : Constructeur d'initialisation appelé");
         this.volumeChargement = volumeChargement;
         this.capaciteCharge = capaciteCharge;
+        this.kmProchainEntretien = KM_ENTRE_ENTRETIENS;
     }
 
     public Utilitaire(Utilitaire u){
@@ -24,6 +28,7 @@ public class Utilitaire extends Vehicule{
         System.out.println("Utilitaire : Constructeur de copie");
         this.volumeChargement = u.volumeChargement;
         this.capaciteCharge = u.capaciteCharge;
+        this.kmProchainEntretien = u.kmProchainEntretien;
     }
 
     public boolean peutTransporter(double poidsKg){
@@ -62,5 +67,23 @@ public class Utilitaire extends Vehicule{
     @Override
     public String getCategorie(){
         return "Utilitaire";
+    }
+
+    @Override
+    public void planifierEntretien(int kmProchainEntretien){
+        this.kmProchainEntretien = kmProchainEntretien;
+    }
+
+    @Override
+    public boolean necessiteEntretien(){
+        return this.kilometrage >= this.kmProchainEntretien;
+    }
+
+    @Override
+    public void effectuerEntretien() {
+        this.etat = EtatVehicule.EN_MAINTENANCE;
+        journaliser("Entretien");
+        this.kmProchainEntretien = kilometrage + KM_ENTRE_ENTRETIENS;
+        this.etat = EtatVehicule.DISPONIBLE;
     }
 }

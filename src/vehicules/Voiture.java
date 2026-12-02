@@ -1,6 +1,8 @@
 package vehicules;
 
-public class Voiture extends Vehicule{
+import interfaces.Maintenable;
+
+public class Voiture extends Vehicule implements Maintenable{
     private int nombrePlaces;
     private String typeCarburant;
     private boolean boiteAutomatique;
@@ -12,6 +14,7 @@ public class Voiture extends Vehicule{
         this.nombrePlaces = 0;
         this.typeCarburant = "N/A";
         this.boiteAutomatique = false;
+        this.kmProchainEntretien = KM_ENTRE_ENTRETIENS;
     }
 
     public Voiture(String immatriculation, String marque, String modele, double tarifJournalier, int nombrePlaces, String typeCarburant, boolean boiteAutomatique){
@@ -20,6 +23,7 @@ public class Voiture extends Vehicule{
         this.nombrePlaces = nombrePlaces;
         this.typeCarburant = typeCarburant;
         this.boiteAutomatique = boiteAutomatique;
+        this.kmProchainEntretien = KM_ENTRE_ENTRETIENS;
     }
 
     public Voiture(Voiture v){
@@ -28,6 +32,7 @@ public class Voiture extends Vehicule{
         this.nombrePlaces = v.nombrePlaces;
         this.typeCarburant = v.typeCarburant;
         this.boiteAutomatique = v.boiteAutomatique;
+        this.kmProchainEntretien = v.kmProchainEntretien;
     }
 
     public int getNombrePlaces(){
@@ -70,5 +75,23 @@ public class Voiture extends Vehicule{
     @Override
     public String getCategorie(){
         return "Voiture";
+    }
+
+    @Override
+    public void planifierEntretien(int kmProchainEntretien){
+        this.kmProchainEntretien = kmProchainEntretien;
+    }
+
+    @Override
+    public boolean necessiteEntretien(){
+        return this.kilometrage >= this.kmProchainEntretien;
+    }
+
+    @Override
+    public void effectuerEntretien() {
+        this.etat = EtatVehicule.EN_MAINTENANCE;
+        journaliser("Entretien");
+        this.kmProchainEntretien = kilometrage + KM_ENTRE_ENTRETIENS;
+        this.etat = EtatVehicule.DISPONIBLE;
     }
 }
