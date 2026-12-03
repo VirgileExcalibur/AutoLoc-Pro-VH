@@ -1,5 +1,6 @@
 package vehicules;
 
+import clients.Client;
 import interfaces.Maintenable;
 
 public class Utilitaire extends Vehicule implements Maintenable {
@@ -84,6 +85,27 @@ public class Utilitaire extends Vehicule implements Maintenable {
         this.etat = EtatVehicule.EN_MAINTENANCE;
         journaliser("Entretien");
         this.kmProchainEntretien = kilometrage + KM_ENTRE_ENTRETIENS;
+        this.etat = EtatVehicule.DISPONIBLE;
+    }
+
+    @Override
+    public boolean estDisponiblePourReservation(){
+        return this.etat == EtatVehicule.DISPONIBLE;
+    }
+
+    @Override
+    public void reserver(Client client, int dureeJours){
+        if (this.etat == EtatVehicule.LOUE || this.etat == EtatVehicule.EN_MAINTENANCE){
+            return;
+        }
+        this.etat = EtatVehicule.LOUE;
+    }
+
+    @Override
+    public void libererReservation(){
+        if (this.etat != EtatVehicule.LOUE){
+            return;
+        }
         this.etat = EtatVehicule.DISPONIBLE;
     }
 }
