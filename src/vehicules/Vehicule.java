@@ -35,7 +35,8 @@ public abstract class Vehicule implements Assurable, Reservable{
         this.modele = modele;
         this.etat = EtatVehicule.DISPONIBLE;
         this.kilometrage = 0;
-        this.tarifJournalier = tarifJournalier;
+        this.tarifJournalier = 0.0;
+        this.setTarifJournalier(tarifJournalier);
         this.franchise = 0.0;
         this.assure = false;
         compteurVehicules++;
@@ -55,6 +56,10 @@ public abstract class Vehicule implements Assurable, Reservable{
     }
 
     public void rouler(int km){
+        if (km < 0){
+            System.out.println("Distance négative, annulation.");
+            return;
+        }
         this.kilometrage += km;
         System.out.println("Après " + km + " km : Vehicule{... km=" + this.kilometrage + " ...}");
     }
@@ -76,20 +81,12 @@ public abstract class Vehicule implements Assurable, Reservable{
         return this.modele;
     }
 
-    public boolean isDisponible(){
-        return etat == EtatVehicule.DISPONIBLE;
-    }
-
     public int getKilometrage(){
         return this.kilometrage;
     }
 
     public double getTarifJournalier(){
         return this.tarifJournalier;
-    }
-
-    public void setImmatriculation(String immatriculation){
-        this.immatriculation = immatriculation;
     }
 
     public void setMarque(String marque){
@@ -179,14 +176,16 @@ public abstract class Vehicule implements Assurable, Reservable{
 
     @Override
     public void reserver(Client client, int dureeJours){
-        if (this.etat == EtatVehicule.LOUE || this.etat == EtatVehicule.EN_MAINTENANCE){
+        if (!estDisponiblePourReservation()){
             return;
         }
-        this.setEtat(EtatVehicule.LOUE);
+        this.etat = EtatVehicule.LOUE;
     }
 
     @Override
     public void libererReservation(){
-        this.setEtat(EtatVehicule.DISPONIBLE);
+        if (this.etat == EtatVehicule.LOUE){
+            this.etat = EtatVehicule.DISPONIBLE;
+        }
     }
 }

@@ -15,5 +15,6 @@ public class ContratLocation {
         this.vehicule = v;
         this.dateDebut = dateDebut;
         this.dureeJours = dureeJours;
+        this.vehicule.reserver(this.client, this.dureeJours);
     }
 }

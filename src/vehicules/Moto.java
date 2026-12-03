@@ -45,7 +45,7 @@ public class Moto extends Vehicule implements Maintenable {
 
     @Override
     public String toString(){
-        return super.toString() + String.format(" - %d", cylindree);
+        return super.toString() + String.format(" - %d cm3", cylindree);
     }
 
     @Override
@@ -70,30 +70,13 @@ public class Moto extends Vehicule implements Maintenable {
 
     @Override
     public void effectuerEntretien() {
+        if (this.etat == EtatVehicule.LOUE) {
+            System.out.println("Impossible : véhicule en cours de location.");
+            return;
+        }
         this.etat = EtatVehicule.EN_MAINTENANCE;
         journaliser("Entretien");
         this.kmProchainEntretien = kilometrage + KM_ENTRE_ENTRETIENS;
-        this.etat = EtatVehicule.DISPONIBLE;
-    }
-
-    @Override
-    public boolean estDisponiblePourReservation(){
-        return this.etat == EtatVehicule.DISPONIBLE;
-    }
-
-    @Override
-    public void reserver(Client client, int dureeJours){
-        if (this.etat == EtatVehicule.LOUE || this.etat == EtatVehicule.EN_MAINTENANCE){
-            return;
-        }
-        this.etat = EtatVehicule.LOUE;
-    }
-
-    @Override
-    public void libererReservation(){
-        if (this.etat != EtatVehicule.LOUE){
-            return;
-        }
         this.etat = EtatVehicule.DISPONIBLE;
     }
 }
