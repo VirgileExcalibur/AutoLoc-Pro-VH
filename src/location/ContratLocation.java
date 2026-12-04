@@ -50,6 +50,6 @@ public class ContratLocation {
 
     @Override
     public String toString(){
-        return "TEST POUR LE MOMENT";
+        return String.format("%s - %s - %d - %d - %s", client, vehicule, dateDebut, dureeJours, cloture ? "Clôturé" : "En cours");
     }
 }
