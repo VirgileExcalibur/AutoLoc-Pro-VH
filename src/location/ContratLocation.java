@@ -16,5 +16,40 @@ public class ContratLocation {
         this.dateDebut = dateDebut;
         this.dureeJours = dureeJours;
         this.vehicule.reserver(this.client, this.dureeJours);
+        this.cloture = false;
+    }
+
+    public double calculerMontantTotal(){
+        return this.vehicule.calculerTarifLocation(this.dureeJours) * (1 - this.client.calculerRemise());
+    }
+
+    public void cloturerContrat(){
+        this.cloture = true;
+        this.vehicule.libererReservation();
+    }
+
+    public Client getClient(){
+        return this.client;
+    }
+
+    public Vehicule getVehicule(){
+        return this.vehicule;
+    }
+
+    public int getDateDebut(){
+        return this.dateDebut;
+    }
+
+    public int getDureeJours(){
+        return this.dureeJours;
+    }
+
+    public boolean isCloture(){
+        return this.cloture;
+    }
+
+    @Override
+    public String toString(){
+        return "TEST POUR LE MOMENT";
     }
 }
