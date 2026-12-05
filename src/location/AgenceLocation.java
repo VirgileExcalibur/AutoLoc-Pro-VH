@@ -115,32 +115,21 @@ public class AgenceLocation {
             System.out.println("Aucune statistique sur les véhicules à afficher.");
         }
         else {
-            int tauxOccup = 0;
+            int nbOccup = 0;
             int nbRevis = 0;
             for (Vehicule curVeh : flotte){
                 if(curVeh.getEtat() == EtatVehicule.LOUE){
-                    tauxOccup++;
+                    nbOccup++;
                 }
-                if (curVeh instanceof Voiture){
-                    Voiture curVoit = (Voiture) curVeh;
-                    if (curVoit.necessiteEntretien()){
-                        nbRevis++;
-                    }
-                }
-                else if (curVeh instanceof Moto) {
-                    Moto curMoto = (Moto) curVeh;
-                    if (curMoto.necessiteEntretien()){
-                        nbRevis++;
-                    }
-                }
-                else if (curVeh instanceof Utilitaire) {
-                    Utilitaire curUtil = (Utilitaire) curVeh;
-                    if (curUtil.necessiteEntretien()){
+                if (curVeh instanceof Maintenable){
+                    Maintenable vehMaint = (Maintenable) curVeh;
+                    if (vehMaint.necessiteEntretien()){
                         nbRevis++;
                     }
                 }
             }
-            System.out.printf("Taux d'occupation des véhicules : %d / %d \n", tauxOccup, flotte.size());
+            double tauxOccup = nbOccup / flotte.size() * 100;
+            System.out.printf("Taux d'occupation des véhicules : %.2f %% \n", tauxOccup);
             System.out.printf("Nombre de véhicules nécessitant un entretien : %d \n", nbRevis);
         }
     }
@@ -255,22 +244,10 @@ public class AgenceLocation {
         }
         System.out.println("===== Véhicules à entretenir =====");
         for (Vehicule curVeh : flotte){
-            if (curVeh instanceof Voiture){
-                Voiture curVoit = (Voiture) curVeh;
-                if (curVoit.necessiteEntretien()){
-                    System.out.println(curVoit);
-                }
-            }
-            else if (curVeh instanceof Moto) {
-                Moto curMoto = (Moto) curVeh;
-                if (curMoto.necessiteEntretien()){
-                    System.out.println(curMoto);
-                }
-            }
-            else if (curVeh instanceof Utilitaire) {
-                Utilitaire curUtil = (Utilitaire) curVeh;
-                if (curUtil.necessiteEntretien()){
-                    System.out.println(curUtil);
+            if (curVeh instanceof Maintenable){
+                Maintenable vehMaint = (Maintenable) curVeh;
+                if (vehMaint.necessiteEntretien()){
+                    System.out.println(curVeh);
                 }
             }
 
@@ -278,26 +255,20 @@ public class AgenceLocation {
     }
 
     public boolean effectuerEntretien(String immat){
+        if (flotte.isEmpty()){
+            System.out.println("Flotte vide, annulation.");
+            return false;
+        }
         for (Vehicule curVeh : flotte){
             if (curVeh.getImmatriculation().equals(immat)){
-                if (curVeh instanceof Voiture){
-                    Voiture curVoit = (Voiture) curVeh;
-                    curVoit.effectuerEntretien();
-                    return true;
-                }
-                else if (curVeh instanceof Moto) {
-                    Moto curMoto = (Moto) curVeh;
-                    curMoto.effectuerEntretien();
-                    return true;
-                }
-                else if (curVeh instanceof Utilitaire) {
-                    Utilitaire curUtil = (Utilitaire) curVeh;
-                    curUtil.effectuerEntretien();
+                if (curVeh instanceof Maintenable){
+                    Maintenable vehMaint = (Maintenable) curVeh;
+                    vehMaint.effectuerEntretien();
                     return true;
                 }
             }
         }
-        System.out.println("Entretien non effectué, erreur grave !");
+        System.out.println("Entretien non effectué, véhicule introuvable.");
         return false;
     }
 

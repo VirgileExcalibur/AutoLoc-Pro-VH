@@ -62,7 +62,7 @@ public class Voiture extends Vehicule implements Maintenable {
 
     @Override
     public String toString(){
-        return super.toString() + String.format(" - %d %s %s", nombrePlaces, typeCarburant, boiteAutomatique ? "Automatique" : "Manuelle");
+        return super.toString() + String.format(" - %d places - %s - %s", nombrePlaces, typeCarburant, boiteAutomatique ? "Automatique" : "Manuelle");
     }
 
     @Override

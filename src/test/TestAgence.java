@@ -4,7 +4,7 @@ import location.AgenceLocation;
 import vehicules.*;
 
 public class TestAgence {
-    public static void main(String[] args){
+    static void main(String[] args){
         AgenceLocation feur = new AgenceLocation(69, 67, 95);
         //Ajout de véhicules
         Vehicule test1 = new Voiture("AA-111-BB", "Peugeot", "208", 45.0, 5, "Essence", false);

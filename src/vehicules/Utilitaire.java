@@ -4,8 +4,8 @@ import clients.Client;
 import interfaces.Maintenable;
 
 public class Utilitaire extends Vehicule implements Maintenable {
-    private double volumeChargement;
-    private double capaciteCharge;
+    private double volumeChargement; // en m3
+    private double capaciteCharge; // en kg
     private int kmProchainEntretien;
 
     public Utilitaire(){
@@ -57,7 +57,7 @@ public class Utilitaire extends Vehicule implements Maintenable {
 
     @Override
     public String toString(){
-        return super.toString() + String.format(" - %.2f %.2f", volumeChargement, capaciteCharge);
+        return super.toString() + String.format(" - %.2f m3 - %.2f kg", volumeChargement, capaciteCharge);
     }
 
     @Override
