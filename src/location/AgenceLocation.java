@@ -261,6 +261,10 @@ public class AgenceLocation {
         }
         for (Vehicule curVeh : flotte){
             if (curVeh.getImmatriculation().equals(immat)){
+                if (curVeh.getEtat() == EtatVehicule.LOUE){
+                    System.out.println("Véhicule en cours de location, annulation.");
+                    return false;
+                }
                 if (curVeh instanceof Maintenable){
                     Maintenable vehMaint = (Maintenable) curVeh;
                     vehMaint.effectuerEntretien();

@@ -4,7 +4,7 @@ import clients.Client;
 import interfaces.Maintenable;
 
 public class Moto extends Vehicule implements Maintenable {
-    private int cylindree;
+    private int cylindree; // en cm3
     private int kmProchainEntretien;
 
     public Moto(){
