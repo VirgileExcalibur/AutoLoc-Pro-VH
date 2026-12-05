@@ -2,7 +2,7 @@ package location;
 
 import clients.Client;
 import vehicules.*;
-
+import interfaces.Maintenable;
 import java.util.ArrayList;
 
 public class AgenceLocation {
@@ -33,6 +33,10 @@ public class AgenceLocation {
     }
 
     public Vehicule rechercherParImmatriculation(String immat){
+        if (this.flotte.isEmpty()){
+            System.out.println("La flotte est vide, annulation.");
+            return null;
+        }
         for (Vehicule curVeh : flotte){
             if (curVeh.getImmatriculation().equals(immat)){
                 return curVeh;
@@ -42,6 +46,10 @@ public class AgenceLocation {
     }
 
     public Client rechercheClientParPermis(String numeroPermis){
+        if (this.clients.isEmpty()){
+            System.out.println("La liste des clients est vide, annulation.");
+            return null;
+        }
         for (Client curCli : clients){
             if (curCli.getNumeroPermis().equals(numeroPermis)){
                 return curCli;
@@ -51,6 +59,10 @@ public class AgenceLocation {
     }
 
     public void afficherVoituresDisponibles(){
+        if (this.flotte.isEmpty()){
+            System.out.println("La flotte est vide, annulation.");
+            return;
+        }
         System.out.println("===== Voitures disponibles dans la flotte =====");
         for (Vehicule curVeh : flotte){
             if (curVeh.getEtat() == EtatVehicule.DISPONIBLE){
@@ -60,12 +72,24 @@ public class AgenceLocation {
     }
 
     public ContratLocation louerVehicule(Client c, Vehicule v, int dateDebut, int duree){
+        if (c == null){
+            System.out.println("Client vide, annulation.");
+            return null;
+        }
+        if (v == null){
+            System.out.println("Véhicule vide, annulation.");
+            return null;
+        }
         if (contrats.size() == nbContrats){
             System.out.println("Liste des contrats pleine, annulation.");
             return null;
         }
-        if (v.getEtat() != EtatVehicule.DISPONIBLE){
+        if (!v.estDisponiblePourReservation()){
             System.out.println("Le véhicule n'est actuellement pas disponible, annulation.");
+            return null;
+        }
+        if (dateDebut < 0 || duree <=0 ){
+            System.out.println("Date de début ou durée invalide, annulation.");
             return null;
         }
         ContratLocation newContr = new ContratLocation(c, v, dateDebut, duree);
@@ -75,19 +99,19 @@ public class AgenceLocation {
 
     public void afficherStatistiques(){
         System.out.println("===== Statistiques Globales Agence =====");
-        if (this.contrats.isEmpty()){
+        if (contrats.isEmpty()){
             System.out.println("Aucune statistique sur les contrats à afficher.");
         }
         else {
             double totalContr = 0.0;
-            for (ContratLocation curContr : this.contrats){
+            for (ContratLocation curContr : contrats){
                 if(curContr.isCloture()){
                     totalContr += curContr.calculerMontantTotal();
                 }
             }
-            System.out.printf("Somme montant contrats cloturés : %.2f €", totalContr);
+            System.out.printf("Somme montant contrats cloturés : %.2f € \n", totalContr);
         }
-        if (this.flotte.isEmpty()){
+        if (flotte.isEmpty()){
             System.out.println("Aucune statistique sur les véhicules à afficher.");
         }
         else {
@@ -116,7 +140,7 @@ public class AgenceLocation {
                     }
                 }
             }
-            System.out.printf("Taux d'occupation des véhicules : %d / %d \n", tauxOccup, this.flotte.size());
+            System.out.printf("Taux d'occupation des véhicules : %d / %d \n", tauxOccup, flotte.size());
             System.out.printf("Nombre de véhicules nécessitant un entretien : %d \n", nbRevis);
         }
     }
@@ -185,7 +209,7 @@ public class AgenceLocation {
     }
 
     public Client rechercherClientParPermis(String numeroPermis){
-        if (this.clients.isEmpty()){
+        if (clients.isEmpty()){
             System.out.println("Liste des clients vide, annulation.");
             return null;
         }
@@ -214,18 +238,18 @@ public class AgenceLocation {
     }
 
     public void afficherFlotte(){
-        if (this.flotte.isEmpty()){
+        if (flotte.isEmpty()){
             System.out.println("Flotte vide, annulation.");
             return;
         }
         System.out.println("===== Flotte de véhicules =====");
         for (Vehicule curVeh : flotte){
-            System.out.println(curVeh.toString());
+            System.out.println(curVeh);
         }
     }
 
     public void afficherVehiculesAEntretenir(){
-        if (this.flotte.isEmpty()){
+        if (flotte.isEmpty()){
             System.out.println("Flotte vide, annulation.");
             return;
         }
@@ -234,75 +258,76 @@ public class AgenceLocation {
             if (curVeh instanceof Voiture){
                 Voiture curVoit = (Voiture) curVeh;
                 if (curVoit.necessiteEntretien()){
-                    System.out.println(curVoit.toString());
+                    System.out.println(curVoit);
                 }
             }
             else if (curVeh instanceof Moto) {
                 Moto curMoto = (Moto) curVeh;
                 if (curMoto.necessiteEntretien()){
-                    System.out.println(curMoto.toString());
+                    System.out.println(curMoto);
                 }
             }
             else if (curVeh instanceof Utilitaire) {
                 Utilitaire curUtil = (Utilitaire) curVeh;
                 if (curUtil.necessiteEntretien()){
-                    System.out.println(curUtil.toString());
+                    System.out.println(curUtil);
                 }
             }
 
         }
     }
 
-    public void effectuerEntretien(String immat){
+    public boolean effectuerEntretien(String immat){
         for (Vehicule curVeh : flotte){
             if (curVeh.getImmatriculation().equals(immat)){
                 if (curVeh instanceof Voiture){
                     Voiture curVoit = (Voiture) curVeh;
                     curVoit.effectuerEntretien();
-                    return;
+                    return true;
                 }
                 else if (curVeh instanceof Moto) {
                     Moto curMoto = (Moto) curVeh;
                     curMoto.effectuerEntretien();
-                    return;
+                    return true;
                 }
                 else if (curVeh instanceof Utilitaire) {
                     Utilitaire curUtil = (Utilitaire) curVeh;
                     curUtil.effectuerEntretien();
-                    return;
+                    return true;
                 }
             }
         }
         System.out.println("Entretien non effectué, erreur grave !");
+        return false;
     }
 
     public void afficherCatalogueParCategorie(){
-        if (this.flotte.isEmpty()){
+        if (flotte.isEmpty()){
             System.out.println("Flotte vide, annulation.");
             return;
         }
         System.out.println("===== Catalogue des véhicules par catégorie =====");
         System.out.println("===== Voiture(s) =====");
         for (Vehicule curVeh : flotte){
-            if (curVeh.getCategorie() == "Voiture"){
+            if (curVeh.getCategorie().equals("Voiture")){
                 System.out.println(curVeh);
             }
         }
         System.out.println("===== Moto(s) =====");
         for (Vehicule curVeh : flotte){
-            if (curVeh.getCategorie() == "Moto"){
+            if (curVeh.getCategorie().equals("Moto")){
                 System.out.println(curVeh);
             }
         }
         System.out.println("===== Utilitaire(s) =====");
         for (Vehicule curVeh : flotte){
-            if (curVeh.getCategorie() == "Utilitaire"){
+            if (curVeh.getCategorie().equals("Utilitaire")){
                 System.out.println(curVeh);
             }
         }
         System.out.println("===== Vehicules de Luxe =====");
         for (Vehicule curVeh : flotte){
-            if (curVeh.getCategorie() == "VehiculeLuxe"){
+            if (curVeh.getCategorie().equals("VehiculeLuxe")){
                 System.out.println(curVeh);
             }
         }
@@ -316,7 +341,7 @@ public class AgenceLocation {
         System.out.printf("===== Liste des contrats pour : %s ===== \n", numeroPermis);
         for (ContratLocation curContr : contrats){
             if (curContr.getClient().getNumeroPermis().equals(numeroPermis)){
-                System.out.println(curContr.toString());
+                System.out.println(curContr);
             }
         }
     }
