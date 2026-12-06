@@ -5,11 +5,15 @@ import vehicules.*;
 import interfaces.Maintenable;
 import java.util.ArrayList;
 
+
+//Dans cette classe, j'ai trouvé plus simple que nbVehicules, nbClients, et nbContrats soient le max des éléments que l'on peut avoir dans chacun,
+//comme j'ai décidé d'utiliser des ArrayList<>, et que l'on peut récupérer le nombre d'éléments facilement.
 public class AgenceLocation {
     private ArrayList<Vehicule> flotte;
     private ArrayList<Client> clients;
     private ArrayList<ContratLocation> contrats;
     private int nbVehicules, nbClients, nbContrats;
+    public static final int MAX_ELEMENTS = 256;
 
     public AgenceLocation(int capV, int capC, int capCo){
         this.nbVehicules = capV;
@@ -228,7 +232,7 @@ public class AgenceLocation {
 
     public void afficherFlotte(){
         if (flotte.isEmpty()){
-            System.out.println("Flotte vide, annulation.");
+            System.out.println("La flotte est vide, annulation.");
             return;
         }
         System.out.println("===== Flotte de véhicules =====");
@@ -239,7 +243,7 @@ public class AgenceLocation {
 
     public void afficherVehiculesAEntretenir(){
         if (flotte.isEmpty()){
-            System.out.println("Flotte vide, annulation.");
+            System.out.println("La flotte est vide, annulation.");
             return;
         }
         System.out.println("===== Véhicules à entretenir =====");
