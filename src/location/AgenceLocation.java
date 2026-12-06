@@ -49,19 +49,6 @@ public class AgenceLocation {
         return null;
     }
 
-    public Client rechercheClientParPermis(String numeroPermis){
-        if (this.clients.isEmpty()){
-            System.out.println("La liste des clients est vide, annulation.");
-            return null;
-        }
-        for (Client curCli : clients){
-            if (curCli.getNumeroPermis().equals(numeroPermis)){
-                return curCli;
-            }
-        }
-        return null;
-    }
-
     public void afficherVoituresDisponibles(){
         if (this.flotte.isEmpty()){
             System.out.println("La flotte est vide, annulation.");
@@ -89,7 +76,7 @@ public class AgenceLocation {
             return null;
         }
         if (!v.estDisponiblePourReservation()){
-            System.out.println("Le véhicule n'est actuellement pas disponible, annulation.");
+            System.out.println("Le véhicule n'est pas disponible actuellement, annulation.");
             return null;
         }
         if (dateDebut < 0 || duree <=0 ){
@@ -98,6 +85,8 @@ public class AgenceLocation {
         }
         ContratLocation newContr = new ContratLocation(c, v, dateDebut, duree);
         contrats.add(newContr);
+        System.out.printf("Contrat de location : %s \n", newContr);
+        System.out.printf("Montant total : %.2f %s \n", newContr.calculerMontantTotal(), Vehicule.DEVISE);
         return newContr;
     }
 
@@ -113,7 +102,7 @@ public class AgenceLocation {
                     totalContr += curContr.calculerMontantTotal();
                 }
             }
-            System.out.printf("Somme montant contrats cloturés : %.2f € \n", totalContr);
+            System.out.printf("Somme montant contrats cloturés : %.2f %s \n", totalContr, Vehicule.DEVISE);
         }
         if (flotte.isEmpty()){
             System.out.println("Aucune statistique sur les véhicules à afficher.");
