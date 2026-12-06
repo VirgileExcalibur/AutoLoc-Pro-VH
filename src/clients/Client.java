@@ -1,7 +1,7 @@
 package clients;
 
 public class Client {
-    public static int compteurClients;
+    private static int compteurClients;
 
     private String nom, prenom, numeroPermis, telephone;
     private int anneeNaissance;
