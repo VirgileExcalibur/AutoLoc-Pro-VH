@@ -4,9 +4,31 @@ import clients.*;
 import location.*;
 import vehicules.*;
 import java.util.ArrayList;
+import java.util.Locale;
 import java.util.Scanner;
 
 public class MenuPrincipal {
+    //Fonctions helper Scanner
+    public static int askInt(Scanner scanner){
+        if (!scanner.hasNextInt()) {
+            scanner.nextLine();
+            return -1;
+        }
+        int ret = scanner.nextInt();
+        scanner.nextLine();
+        return ret;
+    }
+
+    public static double askDouble(Scanner scanner){
+        if (!scanner.hasNextDouble()){
+            scanner.nextLine();
+            return -1.0;
+        }
+        double ret = scanner.nextDouble();
+        scanner.nextLine();
+        return ret;
+    }
+
     public static void main(String[] args){
         //initialisation AgenceLocation
         AgenceLocation autolocpro = new AgenceLocation(AgenceLocation.MAX_ELEMENTS, AgenceLocation.MAX_ELEMENTS, AgenceLocation.MAX_ELEMENTS);
@@ -25,6 +47,8 @@ public class MenuPrincipal {
         String[] MainMenu = new String[]{"Ajouter un véhicule", "Ajouter un client", "Louer un véhicule", "Retourner un véhicule", "Afficher la flotte complète", "Afficher les véhicules disponibles", "Afficher les véhicules à entretenir", "Effectuer l'entretien d'un véhicule", "Afficher les statistiques de l'agence", "Afficher le catalogue par catégorie"};
         int choice = -1;
         Scanner scanner = new Scanner(System.in);
+        //Mettre la locale en US pour les floats
+        scanner.useLocale(Locale.US);
         //Main loop
         do {
             System.out.printf("\n========== AUTOLOC PRO ==========\n");
@@ -44,6 +68,129 @@ public class MenuPrincipal {
             System.out.printf("\n");
             switch(choice){
                 case 1 :
+                    System.out.printf("Entrez le type de Véhicule (Voiture, Moto, Utilitaire, VehiculeLuxe) : ");
+                    String typeVeh = scanner.nextLine();
+                    System.out.printf("Entrez l'immatriculation : ");
+                    String immatVeh = scanner.nextLine();
+                    System.out.printf("Entrez la marque : ");
+                    String marqueVeh = scanner.nextLine();
+                    System.out.printf("Entrez le modèle : ");
+                    String modeleVeh = scanner.nextLine();
+                    double tarifVeh = -1.0;
+                    do {
+                        System.out.printf("Entrez le tarif (ex : 150.5) : ");
+                        tarifVeh = askDouble(scanner);
+                    } while (tarifVeh < 0.0);
+                    //Per type specific entries
+                    switch(typeVeh){
+                        case "Voiture":
+                            int nombrePlaces = -1;
+                            do {
+                                System.out.printf("Entrez le nombre de places : ");
+                                nombrePlaces = askInt(scanner);
+                            } while (nombrePlaces < 0);
+                            System.out.printf("Entrez le type de carburant : ");
+                            String typeCarburant = scanner.nextLine();
+                            //Entrée en string au lieu de boolean
+                            System.out.printf("Boite automatique ? (Oui, Non) : ");
+                            String boiteAutomatiqueS = scanner.nextLine();
+                            boolean boiteAutomatiqueB;
+                            if (boiteAutomatiqueS.equals("Oui")) {
+                                boiteAutomatiqueB = true;
+                            }
+                            else if (boiteAutomatiqueS.equals("Non")) {
+                                boiteAutomatiqueB = false;
+                            }
+                            else {
+                                System.out.println("Entrée invalide, annulation.");
+                                break;
+                            }
+                            if (autolocpro.ajouterVehicule(new Voiture(immatVeh, marqueVeh, modeleVeh, tarifVeh, nombrePlaces, typeCarburant, boiteAutomatiqueB))){
+                                System.out.println("Voiture ajoutée ! ");
+                            }
+                            else {
+                                System.out.println("Un véhicule avec cette immatriculation existe déjà, annulation.");
+                            }
+                            break;
+                        case "Moto":
+                            int cylindree = -1;
+                            do {
+                                System.out.printf("Entrez la cylindrée (en cm3) : ");
+                                cylindree = askInt(scanner);
+                            } while (cylindree < 0);
+                            if (autolocpro.ajouterVehicule(new Moto(immatVeh, marqueVeh, modeleVeh, tarifVeh, cylindree))){
+                                System.out.println("Moto ajoutée ! ");
+                            }
+                            else {
+                                System.out.println("Un véhicule avec cette immatriculation existe déjà, annulation.");
+                            }
+                            break;
+                        case "Utilitaire":
+                            double volumeChar = -1;
+                            do {
+                                System.out.printf("Entrez le volume de chargement (en m3) : ");
+                                volumeChar = askDouble(scanner);
+                            } while (volumeChar < 0);
+                            double capaChar = -1;
+                            do {
+                                System.out.printf("Entrez la capacité de charge (en kg) : ");
+                                capaChar = askDouble(scanner);
+                            } while (capaChar < 0);
+                            if (autolocpro.ajouterVehicule(new Utilitaire(immatVeh, marqueVeh, modeleVeh, tarifVeh, volumeChar, capaChar))){
+                                System.out.println("Utilitaire ajouté ! ");
+                            }
+                            else {
+                                System.out.println("Un véhicule avec cette immatriculation existe déjà, annulation.");
+                            }
+                            break;
+                        case "VehiculeLuxe":
+                            int nombrePlacesL = -1;
+                            do {
+                                System.out.printf("Entrez le nombre de places : ");
+                                nombrePlacesL = askInt(scanner);
+                            } while (nombrePlacesL < 0);
+                            System.out.printf("Entrez le type de carburant : ");
+                            String typeCarburantL = scanner.nextLine();
+                            //Entrée en string au lieu de boolean
+                            System.out.printf("Boite automatique ? (Oui, Non) : ");
+                            String boiteAutomatiqueSL = scanner.nextLine();
+                            boolean boiteAutomatiqueBL;
+                            if (boiteAutomatiqueSL.equals("Oui")) {
+                                boiteAutomatiqueBL = true;
+                            }
+                            else if (boiteAutomatiqueSL.equals("Non")) {
+                                boiteAutomatiqueBL = false;
+                            }
+                            else {
+                                System.out.println("Entrée invalide, annulation.");
+                                break;
+                            }
+                            System.out.printf("Chauffeur inclus ? (Oui, Non) : ");
+                            String chauffeurInclusS = scanner.nextLine();
+                            boolean chauffeurInclusB;
+                            if (chauffeurInclusS.equals("Oui")) {
+                                chauffeurInclusB = true;
+                            }
+                            else if (chauffeurInclusS.equals("Non")){
+                                chauffeurInclusB = false;
+                            }
+                            else {
+                                System.out.println("Entrée invalide, annulation.");
+                                break;
+                            }
+                            System.out.printf("Entrez la liste des options (ex : Sièges Chauffants, Toit ouvrant, Carplay) : ");
+                            String[] options = scanner.nextLine().split(", ");
+                            if (autolocpro.ajouterVehicule(new VehiculeLuxe(immatVeh, marqueVeh, modeleVeh, tarifVeh, nombrePlacesL, typeCarburantL, boiteAutomatiqueBL, chauffeurInclusB, options))){
+                                System.out.println("VehiculeLuxe ajouté ! ");
+                            }
+                            else {
+                                System.out.println("Un véhicule avec cette immatriculation existe déjà, annulation.");
+                            }
+                            break;
+                        default:
+                            System.out.println("Choix invalide ! Retour au menu");
+                            break;
+                    }
                     break;
                 case 2 :
                     break;

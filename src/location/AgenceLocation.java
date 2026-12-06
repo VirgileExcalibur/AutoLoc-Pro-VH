@@ -163,10 +163,8 @@ public class AgenceLocation {
             System.out.println("Flotte de véhicules pleine, annulation.");
             return false;
         }
-        for (Vehicule curVeh : flotte){
-            if (curVeh.equals(v)){
-                return false;
-            }
+        if (rechercherParImmatriculation(v.getImmatriculation()) != null){
+            return false;
         }
         this.flotte.add(v);
         return true;
