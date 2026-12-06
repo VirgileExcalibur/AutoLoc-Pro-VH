@@ -38,7 +38,6 @@ public class AgenceLocation {
 
     public Vehicule rechercherParImmatriculation(String immat){
         if (this.flotte.isEmpty()){
-            System.out.println("La flotte est vide, annulation.");
             return null;
         }
         for (Vehicule curVeh : flotte){
@@ -179,10 +178,8 @@ public class AgenceLocation {
             System.out.println("Liste des clients pleine, annulation.");
             return false;
         }
-        for (Client curCli : clients){
-            if (curCli.equals(c)){
-                return false;
-            }
+        if (rechercherClientParPermis(c.getNumeroPermis()) != null){
+            return false;
         }
         this.clients.add(c);
         return true;
