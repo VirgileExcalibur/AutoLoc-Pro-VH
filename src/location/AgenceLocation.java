@@ -63,7 +63,7 @@ public class AgenceLocation {
 
     public ContratLocation louerVehicule(Client c, Vehicule v, int dateDebut, int duree){
         if (c == null){
-            System.out.println("Client vide, annulation.");
+            System.out.println("Client introuvable, annulation.");
             return null;
         }
         if (v == null){
@@ -187,7 +187,6 @@ public class AgenceLocation {
 
     public Client rechercherClientParPermis(String numeroPermis){
         if (clients.isEmpty()){
-            System.out.println("Liste des clients vide, annulation.");
             return null;
         }
         for (Client curCli : clients){
@@ -195,7 +194,6 @@ public class AgenceLocation {
                 return curCli;
             }
         }
-        System.out.println("Client introuvable, annulation.");
         return null;
     }
 

@@ -193,6 +193,67 @@ public class MenuPrincipal {
                     }
                     break;
                 case 2 :
+                    System.out.printf("Entrez le type de Client (Client, Entreprise, Particulier) : ");
+                    String typeCli = scanner.nextLine();
+                    System.out.printf("Entrez le nom : ");
+                    String nomCli = scanner.nextLine();
+                    System.out.printf("Entrez le prenom : ");
+                    String prenomCli = scanner.nextLine();
+                    System.out.printf("Entrez le numéro de permis : ");
+                    String numPermisCli = scanner.nextLine();
+                    System.out.printf("Entrez le numéro de téléphone : ");
+                    String numTelCli = scanner.nextLine();
+                    int anneeCli = -1;
+                    do {
+                        System.out.printf("Entrez l'année de naissance : ");
+                        anneeCli = askInt(scanner);
+                    } while (anneeCli < 0);
+                    switch(typeCli){
+                        case "Client":
+                            if (autolocpro.ajouterClient(new Client(nomCli, prenomCli, numPermisCli, numTelCli, anneeCli))){
+                                System.out.println("Client ajouté !");
+                            }
+                            else {
+                                System.out.println("Un client avec ce numéro de permis existe déjà, annulation.");
+                            }
+                            break;
+                        case "Entreprise":
+                            System.out.printf("Entrez la raison sociale : ");
+                            String raisonSociale = scanner.nextLine();
+                            System.out.printf("Entrez le siret : ");
+                            String siret = scanner.nextLine();
+                            if (autolocpro.ajouterClient(new Entreprise(nomCli, prenomCli, numPermisCli, numTelCli, anneeCli, raisonSociale, siret))){
+                                System.out.println("Entreprise ajoutée !");
+                            }
+                            else {
+                                System.out.println("Un client avec ce numéro de permis existe déjà, annulation.");
+                            }
+                            break;
+                        case "Particulier":
+                            System.out.printf("Est assuré depuis plus d'un an ? (Oui, Non) : ");
+                            String estAssurePlusUnAnS = scanner.nextLine();
+                            boolean estAssurePlusUnAnB;
+                            if (estAssurePlusUnAnS.equals("Oui")){
+                                estAssurePlusUnAnB = true;
+                            }
+                            else if (estAssurePlusUnAnS.equals("Non")){
+                                estAssurePlusUnAnB = false;
+                            }
+                            else {
+                                System.out.printf("Entrée invalide, annulation.");
+                                break;
+                            }
+                            if (autolocpro.ajouterClient(new Particulier(nomCli, prenomCli, numPermisCli, numTelCli, anneeCli, estAssurePlusUnAnB))){
+                                System.out.println("Client ajouté !");
+                            }
+                            else {
+                                System.out.println("Un client avec ce numéro de permis existe déjà, annulation.");
+                            }
+                            break;
+                        default:
+                            System.out.println("Choix invalide ! Retour au menu");
+                            break;
+                    }
                     break;
                 case 3 :
                     System.out.printf("Entrez le numéro de permis du client : ");
@@ -220,7 +281,9 @@ public class MenuPrincipal {
                 case 4 :
                     System.out.printf("Entrez l'immatriculation du véhicule : ");
                     String immatRet = scanner.nextLine();
-                    autolocpro.retournerVehicule(immatRet);
+                    if (autolocpro.retournerVehicule(immatRet)){
+                        System.out.println("Retour réussi !");
+                    }
                     break;
                 case 5 :
                     autolocpro.afficherFlotte();
