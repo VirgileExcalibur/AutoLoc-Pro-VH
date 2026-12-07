@@ -14,9 +14,9 @@ public class TestVehicules {
         Vehicule test6 = new Moto((Moto) test5);
 
         System.out.printf("\n ===== Vérifications constructeurs ===== \n");
-        System.out.printf("Contructeur par défaut : ");
+        System.out.printf("Constructeur par défaut : ");
         test5.afficherInfos();
-        System.out.printf("Contructeur de copie (copie direct du par défaut) : ");
+        System.out.printf("Constructeur de copie (copie direct du par défaut) : ");
         test6.afficherInfos();
 
 
