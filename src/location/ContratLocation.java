@@ -94,6 +94,12 @@ public class ContratLocation {
         return this.cloture;
     }
 
+    /**
+     * Vérifie si un Contrat de location est le même que celui comparé.
+     *
+     * @param obj l'objet avec lequel on va comparer.
+     * @return true si oui, si non false (compare client, véhicule et date de début).
+     */
     @Override
     public boolean equals(Object obj) {
         if (this == obj) return true;
@@ -102,11 +108,21 @@ public class ContratLocation {
         return (client.equals(autre.client) && vehicule.equals(autre.vehicule) && dateDebut == autre.dateDebut);
     }
 
+    /**
+     * Renvoie le hashCode du Contrat, à partir des objets Client, Vehicule et la date de début.
+     *
+     * @return le hashCode.
+     */
     @Override
     public int hashCode(){
         return Objects.hash(client, vehicule, dateDebut);
     }
 
+    /**
+     * Renvoie les informations du Contrat.
+     *
+     * @return String des informations du Contrat.
+     */
     @Override
     public String toString(){
         return String.format("%s - %s - %d - %d - %s", client, vehicule, dateDebut, dureeJours, cloture ? "Clôturé" : "En cours");

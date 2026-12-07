@@ -17,6 +17,10 @@ public class AgenceLocation {
     private ArrayList<Client> clients;
     private ArrayList<ContratLocation> contrats;
     private int nbVehicules, nbClients, nbContrats;
+
+    /**
+     * Constante qui définit le nombre maximum d'éléments dans chaque liste.
+     */
     public static final int MAX_ELEMENTS = 256;
 
     /**

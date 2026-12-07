@@ -10,6 +10,10 @@ import interfaces.Reservable;
  */
 public abstract class Vehicule implements Assurable, Reservable{
     private static int compteurVehicules;
+
+    /**
+     * Définit la devise monétaire utilisée par l'application.
+     */
     public static final String DEVISE = "EUR";
 
     protected String immatriculation, marque, modele;

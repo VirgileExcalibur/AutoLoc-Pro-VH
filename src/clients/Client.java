@@ -160,6 +160,12 @@ public class Client {
         return compteurClients;
     }
 
+    /**
+     * Vérifie si un client est le même avec celui comparé.
+     *
+     * @param obj   l'objet avec lequel on compare.
+     * @return  true si oui, si non false (compare le numéro de permis).
+     */
     @Override
     public boolean equals(Object obj) {
         if (this == obj) return true;
@@ -168,12 +174,22 @@ public class Client {
         return this.numeroPermis.equals(autre.numeroPermis);
     }
 
+    /**
+     * Renvoie les informations du Client.
+     *
+     * @return String des informations du Client.
+     */
     @Override
     public String toString(){
         return String.format("Nom : %s, Prenom : %s, Numéro Permis : %s, année de naissance : %d",
                 nom, prenom, numeroPermis, anneeNaissance);
     }
 
+    /**
+     * Renvoie le hashCode du Client, à partir du numéro de permis.
+     *
+     * @return le hashCode.
+     */
     @Override
     public int hashCode(){
         return numeroPermis.hashCode();
