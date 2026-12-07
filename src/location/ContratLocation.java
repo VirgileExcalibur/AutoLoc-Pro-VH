@@ -3,6 +3,8 @@ package location;
 import clients.Client;
 import vehicules.Vehicule;
 
+import java.util.Objects;
+
 public class ContratLocation {
     private Client client;
     private Vehicule vehicule;
@@ -46,6 +48,19 @@ public class ContratLocation {
 
     public boolean isCloture(){
         return this.cloture;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+        ContratLocation autre = (ContratLocation) obj;
+        return (client.equals(autre.client) && vehicule.equals(autre.vehicule) && dateDebut == autre.dateDebut);
+    }
+
+    @Override
+    public int hashCode(){
+        return Objects.hash(client, vehicule, dateDebut);
     }
 
     @Override

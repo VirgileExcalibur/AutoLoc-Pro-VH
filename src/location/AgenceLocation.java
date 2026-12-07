@@ -48,15 +48,15 @@ public class AgenceLocation {
         return null;
     }
 
-    public void afficherVoituresDisponibles(){
+    public void afficherVehiculesDisponibles(){
         if (this.flotte.isEmpty()){
             System.out.println("La flotte est vide, annulation.");
             return;
         }
-        System.out.println("===== Voitures disponibles dans la flotte =====");
+        System.out.println("===== Vehicules disponibles dans la flotte =====");
         for (Vehicule curVeh : flotte){
             if (curVeh.getEtat() == EtatVehicule.DISPONIBLE){
-                curVeh.afficherInfos();
+                System.out.println(curVeh);
             }
         }
     }
@@ -78,8 +78,12 @@ public class AgenceLocation {
             System.out.println("Le véhicule n'est pas disponible actuellement, annulation.");
             return null;
         }
-        if (dateDebut < 0 || duree <=0 ){
-            System.out.println("Date de début ou durée invalide, annulation.");
+        if ( duree <=0 ){
+            System.out.println("Durée invalide, annulation.");
+            return null;
+        }
+        if (dateDebut <= 0 || dateDebut > 365 ){
+            System.out.println("Date de début en dehors des limites, annulation.");
             return null;
         }
         ContratLocation newContr = new ContratLocation(c, v, dateDebut, duree);

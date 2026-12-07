@@ -6,21 +6,21 @@ public class Entreprise extends Client{
 
     public Entreprise(){
         super();
-        System.out.println("Constructeur par défaut appelé");
+        System.out.println("Entreprise : Constructeur par défaut appelé");
         this.raisonSociale = "N/A";
         this.siret = "N/A";
     }
 
     public Entreprise(String nom, String prenom, String numeroPermis, String telephone, int anneeNaissance, String raisonSociale, String siret) {
         super(nom, prenom, numeroPermis, telephone, anneeNaissance);
+        System.out.println("Entreprise : Constructeur d'initialisation appelé");
         this.raisonSociale = raisonSociale;
         this.siret = siret;
     }
 
     public Entreprise(Entreprise e){
         super(e);
-        System.out.println("Constructeur de copie");
-
+        System.out.println("Entreprise : Constructeur de copie appelé");
         this.raisonSociale = e.raisonSociale;
         this.siret = e.siret;
     }

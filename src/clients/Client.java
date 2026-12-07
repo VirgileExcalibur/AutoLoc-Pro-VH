@@ -7,7 +7,7 @@ public class Client {
     private int anneeNaissance;
 
     public Client(){
-        System.out.println("Constructeur par défaut appelé");
+        System.out.println("Client : Constructeur par défaut appelé");
         this.nom = "N/A";
         this.prenom = "N/A";
         this.numeroPermis = "N/A";
@@ -17,7 +17,7 @@ public class Client {
     }
 
     public Client(String nom, String prenom, String numeroPermis, String telephone, int anneeNaissance){
-        System.out.println("Constructeur d'initialisation");
+        System.out.println("Client : Constructeur d'initialisation appelé");
         this.nom = nom;
         this.prenom = prenom;
         this.numeroPermis = numeroPermis;
@@ -27,7 +27,7 @@ public class Client {
     }
 
     public Client(Client c){
-        System.out.println("Constructeur de copie");
+        System.out.println("Client : Constructeur de copie appelé");
         this.nom = c.nom;
         this.prenom = c.prenom;
         this.numeroPermis = c.numeroPermis;
@@ -66,10 +66,6 @@ public class Client {
 
     public void setPrenom(String prenom){
         this.prenom = prenom;
-    }
-
-    public void setNumeroPermis(String numeroPermis){
-        this.numeroPermis = numeroPermis;
     }
 
     public void setTelephone(String telephone){

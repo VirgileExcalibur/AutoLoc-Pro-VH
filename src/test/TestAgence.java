@@ -35,7 +35,7 @@ public class TestAgence {
 
         //Fonctions globales
         System.out.printf("\n ===== Tests fonctions globales ===== \n");
-        agenceTest.afficherVoituresDisponibles();
+        agenceTest.afficherVehiculesDisponibles();
         agenceTest.compterVehiculesParCategorie();
         agenceTest.afficherFlotte();
         agenceTest.afficherStatistiques();

@@ -41,6 +41,7 @@ public class MenuPrincipal {
         autolocpro.ajouterVehicule(new Moto("EP-718-BA", "Ducati", "Panigale V4 S", 300.0, 1103));
         autolocpro.ajouterVehicule(new Voiture("AS-619-AK", "Audi", "A4", 160.0, 5, "Diesel", false));
         autolocpro.ajouterVehicule(new VehiculeLuxe("KD-324-EB", "Bentley", "Continental GT", 850.0, 4, "Essence", true, false, new String[]{"Touring Spec", "Sièges Confort", "Bentley Dynamic Ride"}));
+        autolocpro.rechercherParImmatriculation("AS-619-AK").rouler(15000);
 
         //éléments menu principal
         String[] MainMenu = new String[]{"Ajouter un véhicule", "Ajouter un client", "Louer un véhicule", "Retourner un véhicule", "Afficher la flotte complète", "Afficher les véhicules disponibles", "Afficher les véhicules à entretenir", "Effectuer l'entretien d'un véhicule", "Afficher les statistiques de l'agence", "Afficher le catalogue par catégorie", "Afficher l'historique d'un client"};
@@ -288,7 +289,7 @@ public class MenuPrincipal {
                     autolocpro.afficherFlotte();
                     break;
                 case 6 :
-                    autolocpro.afficherVoituresDisponibles();
+                    autolocpro.afficherVehiculesDisponibles();
                     break;
                 case 7 :
                     autolocpro.afficherVehiculesAEntretenir();
@@ -318,5 +319,6 @@ public class MenuPrincipal {
         } while(choice != 0);
 
         System.out.println("Au revoir !");
+        scanner.close();
     }
 }
