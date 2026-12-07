@@ -8,10 +8,10 @@ public class TestClients {
     public static void main(String[] args){
         System.out.printf("\n ===== Ajout de 5 clients ===== \n");
         Client test1 = new Client();
-        Client test2 = new Client("Hamraoui", "Virgile", "1234", "0781187535", 2006);
-        Client test3 = new Client("Hamraoui", "Virgil", "1234", "0781187535", 2006);
+        Client test2 = new Client("Hamraoui", "Virgile", "1234", "0722222222", 2006);
+        Client test3 = new Client("Hamraoui", "Virgil", "1234", "0722222222", 2006);
         Client test4 = new Client(test2);
-        Client test5 = new Client("Hamraoui", "Virgile", "1235", "0781187535", 2006);
+        Client test5 = new Client("Hamraoui", "Virgile", "1235", "0722222222", 2006);
 
         System.out.printf("\n ===== Test equals ===== \n");
         System.out.println("test2 equals test3 : " + test2.equals(test3));
@@ -29,7 +29,7 @@ public class TestClients {
         //Test polymorphisme
         System.out.printf("\n ===== Test polymorphisme===== \n");
         Client c1 = new Client();
-        Client c2 = new Particulier("Hamraoui", "Virgile", "1234", "0781187535", 2006, true);
+        Client c2 = new Particulier("Hamraoui", "Virgile", "1234", "0722222222", 2006, true);
         Client c3 = new Entreprise("Martin", "Paul", "P456", "0611111111", 1980, "ACME", "12345678900012");
 
         //Test Remise
