@@ -10,3 +10,7 @@
 #### Question de réflexion 8.3 :
 
 Les interfaces Assurable et Reservable sont implémentées au niveau de Vehicule car elles sont communes à tous les véhicules, et peuvent donc être utilisées à la fois sur Vehicule, mais aussi sur les classes filles. Alors que Maintenable n'est impléméntée que sur les classes filles, car par exemple, si on ajoute une nouvelle classe fille de Véhicule, peut-être qu'elle n'aura pas besoin d'être maintenue (exemple : Vélo, Remorque).
+
+## Lien vers le Github : 
+
+https://github.com/VirgileExcalibur/AutoLoc-Pro-VH
