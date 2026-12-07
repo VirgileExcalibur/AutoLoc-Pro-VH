@@ -3,10 +3,17 @@ package vehicules;
 import clients.Client;
 import interfaces.Maintenable;
 
+/**
+ * Représente une Moto de l'agence, avec tous les comportements et caractéristiques de Vehicule.
+ * Fille de Vehicule.
+ */
 public class Moto extends Vehicule implements Maintenable {
     private int cylindree; // en cm3
     private int kmProchainEntretien;
 
+    /**
+     * Constructeur par défaut pour Moto.
+     */
     public Moto(){
         super();
         System.out.println("Moto : Constructeur par défaut appelé");
@@ -14,6 +21,15 @@ public class Moto extends Vehicule implements Maintenable {
         this.kmProchainEntretien = KM_ENTRE_ENTRETIENS;
     }
 
+    /**
+     * Constructeur paramétré pour Moto.
+     *
+     * @param immatriculation immatriculation de la Moto.
+     * @param marque immatriculation de la Moto.
+     * @param modele modele de la Moto.
+     * @param tarifJournalier tarif journalier de la Moto.
+     * @param cylindree cylindree de la Moto en cm3
+     */
     public Moto(String immatriculation, String marque, String modele, double tarifJournalier, int cylindree){
         super(immatriculation, marque, modele, tarifJournalier);
         System.out.println("Moto : Constructeur d'initialisation appelé");
@@ -21,6 +37,11 @@ public class Moto extends Vehicule implements Maintenable {
         this.kmProchainEntretien = KM_ENTRE_ENTRETIENS;
     }
 
+    /**
+     * Constructeur de copie de Moto
+     *
+     * @param m Moto à copier.
+     */
     public Moto(Moto m){
         super(m);
         System.out.println("Moto : Constructeur de copie");
@@ -28,6 +49,11 @@ public class Moto extends Vehicule implements Maintenable {
         this.kmProchainEntretien = m.kmProchainEntretien;
     }
 
+    /**
+     * Vérifie la cylindrée, et renvoie si la moto nécessite un permis A2 / A.
+     *
+     * @return true si oui, si non false.
+     */
     public boolean necessitePermisA2OuA(){
         if (cylindree > 125){
             return true;
@@ -35,10 +61,20 @@ public class Moto extends Vehicule implements Maintenable {
         return false;
     }
 
+    /**
+     * Renvoie la cylindrée de la Moto.
+     *
+     * @return cylindrée en cm3.
+     */
     public int getCylindree(){
         return this.cylindree;
     }
 
+    /**
+     * Définit la cylindrée de la Moto.
+     *
+     * @param cylindree cylindree de la Moto en cm3.
+     */
     public void setCylindree(int cylindree){
         this.cylindree = cylindree;
     }

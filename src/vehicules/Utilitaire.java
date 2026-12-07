@@ -3,11 +3,18 @@ package vehicules;
 import clients.Client;
 import interfaces.Maintenable;
 
+/**
+ * Représente un Utilitaire de l'agence, avec tous les comportements et caractéristiques de Vehicule.
+ * Fille de Vehicule.
+ */
 public class Utilitaire extends Vehicule implements Maintenable {
     private double volumeChargement; // en m3
     private double capaciteCharge; // en kg
     private int kmProchainEntretien;
 
+    /**
+     * Constructeur par défaut d'un Utilitaire.
+     */
     public Utilitaire(){
         super();
         System.out.println("Utilitaire : Constructeur par défaut appelé");
@@ -16,6 +23,16 @@ public class Utilitaire extends Vehicule implements Maintenable {
         this.kmProchainEntretien = KM_ENTRE_ENTRETIENS;
     }
 
+    /**
+     * Constructeur paramétré d'un Utilitaire.
+     *
+     * @param immatriculation immatriculation de l'Utilitaire.
+     * @param marque marque de l'Utilitaire.
+     * @param modele modele de l'Utilitaire.
+     * @param tarif tarif de l'Utilitaire.
+     * @param volumeChargement volume de chargement en m3 de l'Utilitaire.
+     * @param capaciteCharge capacité de charge de kg de l'Utilitaire.
+     */
     public Utilitaire(String immatriculation, String marque, String modele, double tarif, double volumeChargement, double capaciteCharge){
         super(immatriculation, marque, modele, tarif);
         System.out.println("Utilitaire : Constructeur d'initialisation appelé");
@@ -24,6 +41,11 @@ public class Utilitaire extends Vehicule implements Maintenable {
         this.kmProchainEntretien = KM_ENTRE_ENTRETIENS;
     }
 
+    /**
+     * Constructeur de copie d'un Utilitaire.
+     *
+     * @param u Utilitaire à copier.
+     */
     public Utilitaire(Utilitaire u){
         super(u);
         System.out.println("Utilitaire : Constructeur de copie");
@@ -32,6 +54,12 @@ public class Utilitaire extends Vehicule implements Maintenable {
         this.kmProchainEntretien = u.kmProchainEntretien;
     }
 
+    /**
+     * Vérifie si l'Utilitaire peut transporter un poids donné.
+     *
+     * @param poidsKg poids en kg.
+     * @return true si oui, si non false.
+     */
     public boolean peutTransporter(double poidsKg){
         if (poidsKg <= capaciteCharge){
             return true;
@@ -39,18 +67,38 @@ public class Utilitaire extends Vehicule implements Maintenable {
         return false;
     }
 
+    /**
+     * Renvoie le volume de chargement de l'Utilitaire.
+     *
+     * @return volume de chargement en m3.
+     */
     public double getVolumeChargement(){
         return this.volumeChargement;
     }
 
+    /**
+     * Envoie la capacité de charge de l'Utilitaire.
+     *
+     * @return capacité de charge en kg.
+     */
     public double getCapaciteCharge(){
         return this.capaciteCharge;
     }
 
+    /**
+     * Définit le volume de chargement de l'Utilitaire.
+     *
+     * @param volumeChargement volume de chargement en m3.
+     */
     public void setVolumeChargement(double volumeChargement){
         this.volumeChargement = volumeChargement;
     }
 
+    /**
+     * Définit la capacité de charge de l'utilitaire.
+     *
+     * @param capaciteCharge capacité de charge en kg.
+     */
     public void setCapaciteCharge(double capaciteCharge){
         this.capaciteCharge = capaciteCharge;
     }

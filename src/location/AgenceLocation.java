@@ -8,6 +8,10 @@ import java.util.ArrayList;
 
 //Dans cette classe, j'ai trouvé plus simple que nbVehicules, nbClients, et nbContrats soient le max des éléments que l'on peut avoir dans chacun,
 //comme j'ai décidé d'utiliser des ArrayList<>, et que l'on peut récupérer le nombre d'éléments facilement.
+
+/**
+ * Gère une agence de location : sa flotte de véhicules, ses clients et ses contrats.
+ */
 public class AgenceLocation {
     private ArrayList<Vehicule> flotte;
     private ArrayList<Client> clients;
@@ -15,6 +19,12 @@ public class AgenceLocation {
     private int nbVehicules, nbClients, nbContrats;
     public static final int MAX_ELEMENTS = 256;
 
+    /**
+     * Constructeur paramétré pour AgenceLocation
+     * @param capV limite de Vehicules.
+     * @param capC limite de Clients.
+     * @param capCo limite de Contrats.
+     */
     public AgenceLocation(int capV, int capC, int capCo){
         this.nbVehicules = capV;
         this.nbClients = capC;
@@ -24,14 +34,29 @@ public class AgenceLocation {
         this.contrats = new ArrayList<ContratLocation>(capCo);
     }
 
+    /**
+     * Renvoie le nombre de Vehicules dans la flotte de AgenceLocation.
+     *
+     * @return nombre de véhicules.
+     */
     public int getNbVehicules(){
         return flotte.size();
     }
 
+    /**
+     * Renvoie le nombre de Clients de AgenceLocation.
+     *
+     * @return nombre de Clients.
+     */
     public int getNbClients(){
         return clients.size();
     }
 
+    /**
+     * Renvoie le nombre de Contrats.
+     *
+     * @return nombre de Contrats.
+     */
     public int getNbContrats(){
         return contrats.size();
     }
