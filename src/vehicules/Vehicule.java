@@ -90,14 +90,15 @@ public abstract class Vehicule implements Assurable, Reservable{
             return;
         }
         this.kilometrage += km;
-        System.out.println("Après " + km + " km : Vehicule{... km=" + this.kilometrage + " ...}");
+        System.out.printf("Après %d km : ", km);
+        this.afficherInfos();
     }
 
     /**
      * Affiche les informations du véhicule.
      */
     public void afficherInfos(){
-        System.out.println("{immatriculation='" + this.immatriculation + "', marque='" + this.marque + "', modele='" + this.modele + "', km=" + this.kilometrage + ", tarif=" + this.tarifJournalier + ", etat=" +  this.etat + "}");
+        System.out.println(this.getCategorie() + " : {immatriculation='" + this.immatriculation + "', marque='" + this.marque + "', modele='" + this.modele + "', km=" + this.kilometrage + ", tarif=" + this.tarifJournalier + ", etat=" +  this.etat + "}");
     }
 
     //getters

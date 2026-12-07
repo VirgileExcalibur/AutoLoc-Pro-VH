@@ -6,7 +6,6 @@ import vehicules.*;
 import java.util.Scanner;
 
 public class TestVehicules {
-    //Pour plus tard : ne pas utiliser de main, plutot test sans static void pour pouvoir faire tous les tests dans la même classe, ex : class AllTests
     public static void main(String[] args){
         Scanner sc = new Scanner(System.in);
         Vehicule test1 = new Voiture("AB-123-CD", "Renault", "Twingo", 0.0, 0, "Essence", false);
@@ -15,9 +14,9 @@ public class TestVehicules {
         Vehicule test6 = new Moto((Moto) test5);
 
         System.out.printf("\n ===== Vérifications constructeurs ===== \n");
-        System.out.printf("Contructeurs par défaut : ");
+        System.out.printf("Contructeur par défaut : ");
         test5.afficherInfos();
-        System.out.printf("Contructeurs de copie (copie direct du par défaut) : ");
+        System.out.printf("Contructeur de copie (copie direct du par défaut) : ");
         test6.afficherInfos();
 
 
@@ -96,7 +95,7 @@ public class TestVehicules {
         System.out.printf("\n ===== Affichage des véhicules nécessitant un entretien ===== \n");
         for (Vehicule v : flotte){
             if (v instanceof Maintenable){
-                System.out.println(v + "nécessite un entretien : " + ((Maintenable) v).necessiteEntretien());
+                System.out.println(v + " - nécessite un entretien : " + ((Maintenable) v).necessiteEntretien());
             }
         }
 
@@ -104,11 +103,11 @@ public class TestVehicules {
         System.out.printf("\n ===== Test rouler et entretien ===== \n");
         test3.afficherInfos();
         Maintenable s = (Utilitaire) test3;
-        System.out.println(s.necessiteEntretien());
+        System.out.println("Nécessite entretien avant avoir roulé : " + s.necessiteEntretien());
         test3.rouler(25000);
-        System.out.println(s.necessiteEntretien());
+        System.out.println("Nécessite entretien après avoir roulé : " + s.necessiteEntretien());
         s.effectuerEntretien();
-        System.out.println(s.necessiteEntretien());
+        System.out.println("Nécessite entretien après avoir effectué l'entretien : " + s.necessiteEntretien());
         test3.afficherInfos();
 
         //Test peutTransporter Utilitaire
@@ -126,5 +125,7 @@ public class TestVehicules {
         test3.souscrireAssurance(750);
         System.out.println(test3.estAssure());
         System.out.printf("Prime assurance : %.2f", test3.calculerPrimeAssurance());
+
+        sc.close();
     }
 }

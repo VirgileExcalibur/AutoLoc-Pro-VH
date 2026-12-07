@@ -66,6 +66,16 @@ public class AgenceLocation {
     }
 
     /**
+     * Renvoie les informations de l'agence.
+     *
+     * @return String du nombre de véhicules, de clients et de contrats de l'agence, avec leurs limites.
+     */
+    @Override
+    public String toString(){
+        return String.format("Agence : %d/%d véhicule(s) - %d/%d client(s) - %d/%d contrat(s)", flotte.size(), nbVehicules, clients.size(), nbClients, contrats.size(), nbContrats);
+    }
+
+    /**
      * Recherche d'un véhicule.
      * @param immat immatriculation du véhicule recherché
      * @return renvoie le véhicule, sinon null si la flotte est vide, ou que le véhicule est introuvable.

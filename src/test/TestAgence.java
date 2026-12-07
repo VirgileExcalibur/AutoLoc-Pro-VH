@@ -56,5 +56,9 @@ public class TestAgence {
         agenceTest.effectuerEntretien("AA-222-BB");
         System.out.printf("\n ===== Rendre un véhicule déja rendu ===== \n");
         agenceTest.retournerVehicule("AA-111-BB");
+
+        //Test toString
+        System.out.printf("\n ===== Test toString ===== \n");
+        System.out.println(agenceTest);
     }
 }

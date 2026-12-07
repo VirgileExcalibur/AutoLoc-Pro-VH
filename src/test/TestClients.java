@@ -16,6 +16,8 @@ public class TestClients {
         System.out.printf("\n ===== Test equals ===== \n");
         System.out.println("test2 equals test3 : " + test2.equals(test3));
         System.out.println("test2 equals test5 : " + test2.equals(test5));
+        System.out.println("test2 equals test4 : " + test2.equals(test4));
+        System.out.println("test2 == test4 : " + (test2 == test4));
 
         System.out.printf("\n ===== Test calculerAge ===== \n");
         System.out.printf("Age personne née en 2006 : %d \n", test2.calculerAge(2026));
