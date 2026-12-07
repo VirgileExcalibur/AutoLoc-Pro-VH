@@ -3,7 +3,6 @@ package app;
 import clients.*;
 import location.*;
 import vehicules.*;
-import java.util.ArrayList;
 import java.util.Locale;
 import java.util.Scanner;
 
@@ -44,7 +43,7 @@ public class MenuPrincipal {
         autolocpro.ajouterVehicule(new VehiculeLuxe("KD-324-EB", "Bentley", "Continental GT", 850.0, 4, "Essence", true, false, new String[]{"Touring Spec", "Sièges Confort", "Bentley Dynamic Ride"}));
 
         //éléments menu principal
-        String[] MainMenu = new String[]{"Ajouter un véhicule", "Ajouter un client", "Louer un véhicule", "Retourner un véhicule", "Afficher la flotte complète", "Afficher les véhicules disponibles", "Afficher les véhicules à entretenir", "Effectuer l'entretien d'un véhicule", "Afficher les statistiques de l'agence", "Afficher le catalogue par catégorie"};
+        String[] MainMenu = new String[]{"Ajouter un véhicule", "Ajouter un client", "Louer un véhicule", "Retourner un véhicule", "Afficher la flotte complète", "Afficher les véhicules disponibles", "Afficher les véhicules à entretenir", "Effectuer l'entretien d'un véhicule", "Afficher les statistiques de l'agence", "Afficher le catalogue par catégorie", "Afficher l'historique d'un client"};
         int choice = -1;
         Scanner scanner = new Scanner(System.in);
         //Mettre la locale en US pour les floats
@@ -52,7 +51,7 @@ public class MenuPrincipal {
         //Main loop
         do {
             System.out.printf("\n========== AUTOLOC PRO ==========\n");
-            for (int i = 1; i < 11; i++) {
+            for (int i = 1; i <= MainMenu.length; i++) {
                 System.out.printf("%d. %s \n", i, MainMenu[i - 1]);
             }
             System.out.println("0. Quitter");
@@ -304,6 +303,11 @@ public class MenuPrincipal {
                     break;
                 case 10 :
                     autolocpro.afficherCatalogueParCategorie();
+                    break;
+                case 11 :
+                    System.out.printf("Entrez le numéro de permis du client : ");
+                    String numPermisHis = scanner.nextLine();
+                    autolocpro.afficherHistoriqueClient(numPermisHis);
                     break;
                 case 0 :
                     break;
