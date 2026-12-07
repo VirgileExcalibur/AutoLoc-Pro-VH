@@ -120,7 +120,7 @@ public class AgenceLocation {
                     }
                 }
             }
-            double tauxOccup = nbOccup / flotte.size() * 100;
+            double tauxOccup = (double) nbOccup / flotte.size() * 100;
             System.out.printf("Taux d'occupation des véhicules : %.2f %% \n", tauxOccup);
             System.out.printf("Nombre de véhicules nécessitant un entretien : %d \n", nbRevis);
         }
