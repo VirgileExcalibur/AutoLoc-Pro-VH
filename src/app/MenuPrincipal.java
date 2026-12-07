@@ -49,6 +49,12 @@ public class MenuPrincipal {
         Scanner scanner = new Scanner(System.in);
         //Mettre la locale en US pour les floats
         scanner.useLocale(Locale.US);
+        //Afficher la flotte de véhicules au début, et les clients
+        System.out.println("===== Données incluses de base pour la démonstration =====");
+        autolocpro.afficherFlotte();
+        System.out.println("==== Clients =====");
+        System.out.println(autolocpro.rechercherClientParPermis("123456"));
+        System.out.println(autolocpro.rechercherClientParPermis("789101"));
         //Main loop
         do {
             System.out.printf("\n========== AUTOLOC PRO ==========\n");

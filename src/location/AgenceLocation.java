@@ -67,7 +67,7 @@ public class AgenceLocation {
             return null;
         }
         if (v == null){
-            System.out.println("Véhicule vide, annulation.");
+            System.out.println("Véhicule introuvable, annulation.");
             return null;
         }
         if (contrats.size() == nbContrats){
@@ -225,6 +225,7 @@ public class AgenceLocation {
         for (Vehicule curVeh : flotte){
             System.out.println(curVeh);
         }
+        System.out.println("===============================");
     }
 
     public void afficherVehiculesAEntretenir(){
@@ -232,15 +233,19 @@ public class AgenceLocation {
             System.out.println("La flotte est vide, annulation.");
             return;
         }
+        boolean vehTrouve = false;
         System.out.println("===== Véhicules à entretenir =====");
         for (Vehicule curVeh : flotte){
             if (curVeh instanceof Maintenable){
                 Maintenable vehMaint = (Maintenable) curVeh;
                 if (vehMaint.necessiteEntretien()){
                     System.out.println(curVeh);
+                    vehTrouve = true;
                 }
             }
-
+        }
+        if (!vehTrouve){
+            System.out.println("Aucun véhicule à entretenir trouvé.");
         }
     }
 
@@ -303,11 +308,16 @@ public class AgenceLocation {
             System.out.println("Liste des contrats vide, annulation.");
             return;
         }
+        boolean contrTrouve = false;
         System.out.printf("===== Liste des contrats pour : %s ===== \n", numeroPermis);
         for (ContratLocation curContr : contrats){
             if (curContr.getClient().getNumeroPermis().equals(numeroPermis)){
                 System.out.println(curContr);
+                contrTrouve = true;
             }
+        }
+        if (!contrTrouve){
+            System.out.println("Contrat introuvable.");
         }
     }
 }
