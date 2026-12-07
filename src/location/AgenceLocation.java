@@ -25,17 +25,22 @@ public class AgenceLocation {
     }
 
     public int getNbVehicules(){
-        return this.nbVehicules;
+        return flotte.size();
     }
 
     public int getNbClients(){
-        return this.nbClients;
+        return clients.size();
     }
 
     public int getNbContrats(){
-        return this.nbContrats;
+        return contrats.size();
     }
 
+    /**
+     * Recherche d'un véhicule.
+     * @param immat immatriculation du véhicule recherché
+     * @return renvoie le véhicule, sinon null si la flotte est vide, ou que le véhicule est introuvable.
+     */
     public Vehicule rechercherParImmatriculation(String immat){
         if (this.flotte.isEmpty()){
             return null;
@@ -48,6 +53,9 @@ public class AgenceLocation {
         return null;
     }
 
+    /**
+     * Affiche la liste des véhicules disponibles à la location.
+     */
     public void afficherVehiculesDisponibles(){
         if (this.flotte.isEmpty()){
             System.out.println("La flotte est vide, annulation.");
@@ -61,6 +69,15 @@ public class AgenceLocation {
         }
     }
 
+    /**
+     * Permet de créer un contrat de location pour louer un véhicule, enregistré dans l'agence.
+     *
+     * @param c Client qui loue le véhicule
+     * @param v Véhicule loué
+     * @param dateDebut numéro du jour de début du contrat entre 1 et 365.
+     * @param duree durée en jours du contrat (au moins 1).
+     * @return un contrat de location si toutes les informations sont conformes, si non, renvoie null
+     */
     public ContratLocation louerVehicule(Client c, Vehicule v, int dateDebut, int duree){
         if (c == null){
             System.out.println("Client introuvable, annulation.");
@@ -93,6 +110,12 @@ public class AgenceLocation {
         return newContr;
     }
 
+    /**
+     * Affiche les statistiques globales de l'agence :
+     * - Somme du montant des contrats cloturés
+     * - Taux d'occupation des véhicules
+     * - Nombre de véhicules nécessitant un entretien
+     */
     public void afficherStatistiques(){
         System.out.println("===== Statistiques Globales Agence =====");
         if (contrats.isEmpty()){
@@ -130,6 +153,9 @@ public class AgenceLocation {
         }
     }
 
+    /**
+     * Affiche le nombre de véhicules par catégories.
+     */
     public void compterVehiculesParCategorie(){
         if (flotte.isEmpty()){
             System.out.println("Aucun véhicule à compter.");
@@ -157,6 +183,12 @@ public class AgenceLocation {
         System.out.printf("Voiture(s) de luxe : %d \n", nbVehiculeLuxe);
     }
 
+    /**
+     * Ajoute un véhicule à l'agence
+     *
+     * @param v véhicule à ajouter
+     * @return true si le véhicule à bien été ajouté, sinon false si le véhicule est invalide, un véhicule avec cette immatriculation existe déja ou la flotte est pleine
+     */
     public boolean ajouterVehicule(Vehicule v){
         if (v == null){
             System.out.println("Véhicule invalide, annulation.");
@@ -172,6 +204,13 @@ public class AgenceLocation {
         this.flotte.add(v);
         return true;
     }
+
+    /**
+     * Ajoute un client à l'agence
+     *
+     * @param c client à ajouter
+     * @return true si le client à bien été ajouté, sinon false si le client est invalide, un client avec ce numéro de permis existe déja ou la liste de clients est pleine
+     */
 
     public boolean ajouterClient(Client c){
         if (c == null){
@@ -189,6 +228,11 @@ public class AgenceLocation {
         return true;
     }
 
+    /**
+     * Recherche un client par son numéro de permis
+     * @param numeroPermis numéro de permis du client recherché
+     * @return le client si trouvé, sinon renvoie null si aucun client n'existe ou que le client n'a pas été trouvé
+     */
     public Client rechercherClientParPermis(String numeroPermis){
         if (clients.isEmpty()){
             return null;
@@ -201,6 +245,11 @@ public class AgenceLocation {
         return null;
     }
 
+    /**
+     * Rend un véhicule loué, cloture le contrat
+     * @param immat immatriculation du véhicule à rendre
+     * @return true si le contrat a bien été clôturé, false si la liste des contrats est vide ou que le contrat n'a pas été trouvé
+     */
     public boolean retournerVehicule(String immat){
         if (contrats.isEmpty()){
             System.out.println("Liste des contrats vide, annulation.");
@@ -216,6 +265,9 @@ public class AgenceLocation {
         return false;
     }
 
+    /**
+     * Affiche la flotte complète de véhicules de l'agence.
+     */
     public void afficherFlotte(){
         if (flotte.isEmpty()){
             System.out.println("La flotte est vide, annulation.");
@@ -228,6 +280,9 @@ public class AgenceLocation {
         System.out.println("===============================");
     }
 
+    /**
+     * Affiche la liste des véhicules nécessitant un entretien.
+     */
     public void afficherVehiculesAEntretenir(){
         if (flotte.isEmpty()){
             System.out.println("La flotte est vide, annulation.");
@@ -249,6 +304,11 @@ public class AgenceLocation {
         }
     }
 
+    /**
+     * Effectue l'entretien sur le véhicule choisi.
+     * @param immat immatriculation du véhicule choisi
+     * @return true si l'entretien a été effectué, false si la flotte est vide, que le véhicule est introuvable, ou qu'il est en cours de location
+     */
     public boolean effectuerEntretien(String immat){
         if (flotte.isEmpty()){
             System.out.println("Flotte vide, annulation.");
@@ -271,6 +331,9 @@ public class AgenceLocation {
         return false;
     }
 
+    /**
+     * Affiche le catalogue de véhicules par catégories.
+     */
     public void afficherCatalogueParCategorie(){
         if (flotte.isEmpty()){
             System.out.println("Flotte vide, annulation.");
@@ -303,6 +366,10 @@ public class AgenceLocation {
         }
     }
 
+    /**
+     * Affiche l'historique de contrats d'un client.
+     * @param numeroPermis numéro de permis du client.
+     */
     public void afficherHistoriqueClient(String numeroPermis){
         if (this.contrats.isEmpty()){
             System.out.println("Liste des contrats vide, annulation.");
