@@ -11,7 +11,15 @@ public class TestVehicules {
         Scanner sc = new Scanner(System.in);
         Vehicule test1 = new Voiture("AB-123-CD", "Renault", "Twingo", 0.0, 0, "Essence", false);
         Vehicule test4 = new Voiture("AB-123-CD", "Renault", "Twizy", 0.0, 0, "Electrique", false);
-        test1.afficherInfos();
+        Vehicule test5 = new Moto();
+        Vehicule test6 = new Moto((Moto) test5);
+
+        System.out.printf("\n ===== Vérifications constructeurs ===== \n");
+        System.out.printf("Contructeurs par défaut : ");
+        test5.afficherInfos();
+        System.out.printf("Contructeurs de copie (copie direct du par défaut) : ");
+        test6.afficherInfos();
+
 
         //Véhicule est abstraite, si la ligne dessous n'est plus commentée, le programme ne compile plus.
         //Vehicule testCompil = new Vehicule("XX-XXX-XX", "Crash", "Test", 0.0);
@@ -43,8 +51,13 @@ public class TestVehicules {
         //Véhicules avec les mêmes immatriculations
         System.out.printf("\n ===== Tests equals immatriculations ===== \n");
         System.out.println("test1 equals test4 (même immat): " + test1.equals(test4));
+        System.out.println("test1 == test4 (même immat): " + (test1 == test4));
+        System.out.println("hashcode test1 : " + test1.hashCode());
+        System.out.println("hashCode test4 : " + test4.hashCode());
         //Véhicules avec des immatriculations différentes
         System.out.println("test3 equals test2 (immat différente, et type différent) : " + test3.equals(test2));
+        //Véhicule copié
+        System.out.println("test5 equals test6 (Véhicule copié) : " + test5.equals(test6));
 
         // Test affichage véhicules différents
         System.out.printf("\n ===== Affichage de différents types de véhicules ===== \n");
@@ -83,7 +96,7 @@ public class TestVehicules {
         System.out.printf("\n ===== Affichage des véhicules nécessitant un entretien ===== \n");
         for (Vehicule v : flotte){
             if (v instanceof Maintenable){
-                System.out.println(((Maintenable) v).necessiteEntretien());
+                System.out.println(v + "nécessite un entretien : " + ((Maintenable) v).necessiteEntretien());
             }
         }
 
@@ -107,7 +120,7 @@ public class TestVehicules {
 
         //Test Assurable
         System.out.printf("\n ===== Test Assurable ===== \n");
-        System.out.printf("Véhicule non assuré : ");
+        System.out.printf("Assuré avant souscription : ");
         System.out.println(test3.estAssure());
         System.out.printf("Véhicule assuré (franchise 750 EUR) : ");
         test3.souscrireAssurance(750);
